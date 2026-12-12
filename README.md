@@ -46,43 +46,6 @@ See [docs/MVP.md](docs/MVP.md) for MVP scope and tech plan.
 
 ## Testing Scenario
 
-1. User logs in to see what is going on around them:
+1. User sees what is going on around them:
    - Events
    - What's for sale: the deals
-
-Automated in `tests/e2e.cjs`, along with the owner (seats, deals, claim) and host (publish event) flows.
-
-## Run the Prototype
-
-Requires Node.js 20+.
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:3000 and use a demo account (password `chicago`):
-
-| Account | Role |
-| --- | --- |
-| local@chi-init.demo | Local looking for a third space |
-| owner@chi-init.demo | Business owner (Luna Cafe) |
-| host@chi-init.demo | Event host / organizer |
-
-Reset demo data with `npm run seed`. Run the end-to-end test against a running app with `BASE_URL=http://localhost:3000 npm run test:e2e`.
-
-### Prototype notes
-
-- Data lives in a local JSON file (`.data/db.json`) built from fictional seed data in `lib/seed.ts`. The plan is to move to Supabase (see `docs/MVP.md`).
-- Login uses demo accounts only. No sign-up, no claim verification yet.
-- Set `SESSION_SECRET` before deploying anywhere public.
-
-## Deploy to Netlify
-
-The repo is Netlify-ready (`netlify.toml`). On Netlify the app stores data in Netlify Blobs automatically, so seat updates, deals and events persist.
-
-1. In Netlify: **Add new site → Import an existing project → GitHub →** `arushibuilds/chicago-init`, pick the branch to deploy. Build settings come from `netlify.toml`.
-2. **Site configuration → Environment variables:** add `SESSION_SECRET` set to a long random string (32+ characters), marked secret. The site refuses logins without it.
-3. Deploy. The first visit seeds the demo data.
-
-Every push to the chosen branch redeploys.

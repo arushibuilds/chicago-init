@@ -41,18 +41,11 @@ Launch in 1 to 2 neighborhoods (for example Logan Square and Wicker Park) with 2
 
 ## 4. Testing Scenario
 
-User logs in to see what is going on around them: events, and what's for sale (the deals). Automated in `tests/e2e.cjs`.
+User logs in to see what is going on around them: events, and what's for sale (the deals).
 
 ## 5. Build Status
 
-| Item | Status |
-| --- | --- |
-| Login (demo accounts, signed session cookie) | Built |
-| Around me feed: events, deals, happy hours now, seats | Built |
-| Business pages and claim (no verification yet) | Built |
-| Partner portal: seats, max occupancy, deals, happy hours | Built |
-| Host: browse venues, publish events | Built |
-| Supabase, real sign-up, map view, host inquiries, admin | Not started |
+Code reset on 2026-12-12 to start again. Nothing is built yet.
 
 ## 6. Tech Plan
 
