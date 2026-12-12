@@ -1,0 +1,64 @@
+name: Dashboard on GitHub Pages
+
+# Pull requests that touch chi-init/ get a live preview at
+#   https://<owner>.github.io/<repo>/pr-preview/pr-<number>/
+# Pushes to main publish the dashboard at
+#   https://<owner>.github.io/<repo>/
+# One-time setup: Settings > Pages > Source = "Deploy from a branch", branch gh-pages, folder /(root).
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+    paths: ["chi-init/**", ".github/workflows/pages-preview.yml"]
+  push:
+    branches: [main]
+    paths: ["chi-init/**", ".github/workflows/pages-preview.yml"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chi-init/package-lock.json
+
+      - name: Build static export
+        if: github.event.action != 'closed'
+        working-directory: chi-init
+        env:
+          NEXT_PUBLIC_STATIC: "1"
+          BASE_PATH: ${{ github.event_name == 'pull_request' && format('/{0}/pr-preview/pr-{1}', github.event.repository.name, github.event.number) || format('/{0}', github.event.repository.name) }}
+        run: |
+          npm ci --no-audit --no-fund
+          # Static hosting has no server, so the API route is left out of this build.
+          rm -rf src/app/api
+          npm run build
+
+      - name: Deploy PR preview
+        if: github.event_name == 'pull_request'
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: chi-init/out
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+
+      - name: Deploy main
+        if: github.event_name == 'push'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: chi-init/out
+          branch: gh-pages
+          clean-exclude: pr-preview

@@ -45,6 +45,14 @@ function CardTitle({ icon: I, children, color }: { icon: typeof TagIcon; childre
 }
 
 async function callTavily<T>(body: object): Promise<{ linked: boolean; data: T }> {
+  if (process.env.NEXT_PUBLIC_STATIC === "1") {
+    // Static hosting (GitHub Pages) has no server, so run the placeholder here.
+    // It holds no secrets. Real Tavily calls must go through the server route.
+    const { tavilyEntity, tavilyResearch } = await import("@/lib/tavily");
+    const b = body as { mode: string; name: string; neighborhood: string; category: CategoryId };
+    const r = b.mode === "entity" ? await tavilyEntity(b.name, b.neighborhood) : await tavilyResearch(b.neighborhood, b.category);
+    return r as { linked: boolean; data: T };
+  }
   const res = await fetch("/api/tavily", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
