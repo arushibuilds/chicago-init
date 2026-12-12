@@ -1,4 +1,6 @@
 [build]
+  # Repo root. Overrides the "Base directory" UI setting, which was set to "main" and broke builds.
+  base = "/"
   command = "npm run build"
   publish = ".next"
 
