@@ -1,0 +1,13 @@
+# Config for the cartoon dashboard's own Netlify site.
+# Set this site's "Base directory" to chi-init so Netlify reads this file.
+# The root netlify.toml belongs to the original app and is not used here.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Declared explicitly so Netlify serves the Next.js app instead of plain static files.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
