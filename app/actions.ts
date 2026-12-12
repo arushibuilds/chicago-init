@@ -14,7 +14,7 @@ const text = (f: FormData, key: string, max = 200) => String(f.get(key) ?? "").t
 export async function login(formData: FormData) {
   const email = text(formData, "email").toLowerCase();
   const password = String(formData.get("password") ?? "");
-  const user = readDb().users.find((u) => u.email === email);
+  const user = (await readDb()).users.find((u) => u.email === email);
   if (!user || !verifyPassword(password, user.passwordHash)) redirect("/login?error=1");
   (await cookies()).set(SESSION_COOKIE, sessionValue(user.id), {
     httpOnly: true,
@@ -42,7 +42,7 @@ export async function updateSeats(formData: FormData) {
   const businessId = text(formData, "businessId");
   await requireOwnerOf(businessId);
   const op = text(formData, "op");
-  updateDb((db) => {
+  await updateDb((db) => {
     const b = db.businesses.find((x) => x.id === businessId);
     if (!b) throw new Error("Unknown business");
     if (op === "max") {
@@ -69,7 +69,7 @@ export async function postDeal(formData: FormData) {
   const details = text(formData, "details", 280);
   const daysLive = Math.max(1, Math.min(60, Number(formData.get("days")) || 7));
   if (!title) return;
-  updateDb((db) => {
+  await updateDb((db) => {
     db.deals.unshift({
       id: `d-${randomUUID()}`,
       businessId,
@@ -84,10 +84,10 @@ export async function postDeal(formData: FormData) {
 
 export async function endDeal(formData: FormData) {
   const dealId = text(formData, "dealId");
-  const deal = readDb().deals.find((d) => d.id === dealId);
+  const deal = (await readDb()).deals.find((d) => d.id === dealId);
   if (!deal) return;
   await requireOwnerOf(deal.businessId);
-  updateDb((db) => {
+  await updateDb((db) => {
     db.deals = db.deals.filter((d) => d.id !== dealId);
   });
   revalidatePath("/", "layout");
@@ -101,7 +101,7 @@ export async function addHappyHour(formData: FormData) {
   const end = text(formData, "end", 5);
   const deal = text(formData, "deal", 120);
   if (!days.length || !/^\d\d:\d\d$/.test(start) || !/^\d\d:\d\d$/.test(end) || start >= end || !deal) return;
-  updateDb((db) => {
+  await updateDb((db) => {
     db.businesses.find((b) => b.id === businessId)?.happyHours.push({ days, start, end, deal });
   });
   revalidatePath("/", "layout");
@@ -111,7 +111,7 @@ export async function claimBusiness(formData: FormData) {
   const businessId = text(formData, "businessId");
   const user = await currentUser();
   if (!user || user.role !== "owner") throw new Error("Only business owner accounts can claim");
-  updateDb((db) => {
+  await updateDb((db) => {
     const b = db.businesses.find((x) => x.id === businessId);
     if (!b || b.claimedBy) throw new Error("Already claimed");
     // MVP: verification (email/phone + admin approval) is not built yet.
@@ -130,11 +130,11 @@ export async function createEvent(formData: FormData) {
   const date = text(formData, "date", 10);
   const time = text(formData, "time", 5);
   const hours = Math.max(1, Math.min(12, Number(formData.get("hours")) || 2));
-  const venue = readDb().businesses.find((b) => b.id === businessId);
+  const venue = (await readDb()).businesses.find((b) => b.id === businessId);
   if (!venue || !title || !/^\d{4}-\d\d-\d\d$/.test(date) || !/^\d\d:\d\d$/.test(time)) redirect("/host?error=1");
   if (user.role === "owner" && !user.businessIds.includes(businessId)) throw new Error("Not allowed");
   const start = chicagoToUtc(date, time);
-  updateDb((db) => {
+  await updateDb((db) => {
     db.events.push({
       id: `e-${randomUUID()}`,
       title,

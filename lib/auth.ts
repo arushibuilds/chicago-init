@@ -5,10 +5,16 @@ import { readDb } from "./db";
 import type { Role, User } from "./types";
 
 export const SESSION_COOKIE = "chi_session";
-const SECRET = process.env.SESSION_SECRET ?? "dev-only-secret-change-me";
+function secret() {
+  const s = process.env.SESSION_SECRET;
+  if (s) return s;
+  // Deployed sites must not sign sessions with a key that is public in this repo.
+  if (process.env.CHI_STORE === "blobs") throw new Error("SESSION_SECRET is not set for this site");
+  return "dev-only-secret-change-me";
+}
 
 function sign(userId: string) {
-  return createHmac("sha256", SECRET).update(userId).digest("hex");
+  return createHmac("sha256", secret()).update(userId).digest("hex");
 }
 
 export function sessionValue(userId: string) {
@@ -23,7 +29,7 @@ export async function currentUser(): Promise<User | null> {
   const given = Buffer.from(raw.slice(dot + 1), "hex");
   const expected = Buffer.from(sign(userId), "hex");
   if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
-  return readDb().users.find((u) => u.id === userId) ?? null;
+  return (await readDb()).users.find((u) => u.id === userId) ?? null;
 }
 
 export async function requireUser(roles?: Role[]): Promise<User> {

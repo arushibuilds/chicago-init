@@ -7,7 +7,7 @@ import { formatTime, formatWhen, minutesAgo } from "@/lib/time";
 
 export default async function AroundMe({ searchParams }: { searchParams: Promise<{ n?: string }> }) {
   const user = await requireUser();
-  const db = readDb();
+  const db = await readDb();
   const { n } = await searchParams;
   const hood = n === "all" || db.neighborhoods.some((x) => x.id === n) ? n! : user.homeNeighborhood;
   const feed = buildFeed(db, hood);

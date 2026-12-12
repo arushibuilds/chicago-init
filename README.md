@@ -76,3 +76,13 @@ Reset demo data with `npm run seed`. Run the end-to-end test against a running a
 - Data lives in a local JSON file (`.data/db.json`) built from fictional seed data in `lib/seed.ts`. The plan is to move to Supabase (see `docs/MVP.md`).
 - Login uses demo accounts only. No sign-up, no claim verification yet.
 - Set `SESSION_SECRET` before deploying anywhere public.
+
+## Deploy to Netlify
+
+The repo is Netlify-ready (`netlify.toml`). On Netlify the app stores data in Netlify Blobs automatically, so seat updates, deals and events persist.
+
+1. In Netlify: **Add new site → Import an existing project → GitHub →** `arushibuilds/chicago-init`, pick the branch to deploy. Build settings come from `netlify.toml`.
+2. **Site configuration → Environment variables:** add `SESSION_SECRET` set to a long random string (32+ characters), marked secret. The site refuses logins without it.
+3. Deploy. The first visit seeds the demo data.
+
+Every push to the chosen branch redeploys.

@@ -10,7 +10,7 @@ const input = "mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm";
 export default async function HostPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string }> }) {
   const user = await requireUser(["host", "owner"]);
   const { created, error } = await searchParams;
-  const db = readDb();
+  const db = await readDb();
   const venues = db.businesses.filter((b) =>
     b.venue && (user.role === "host" || user.businessIds.includes(b.id)),
   );
