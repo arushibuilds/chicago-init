@@ -4,7 +4,7 @@ Status: Draft v0.1
 
 ## 1. MVP Goal
 
-Prove one loop: **a Chicago business posts live availability or a happy hour, and a local finds it and shows up.**
+Prove one loop: **a Chicago business posts live seats, a happy hour or a deal, and a local logs in, sees what is going on around them, and shows up.**
 
 Launch in 1 to 2 neighborhoods (for example Logan Square and Wicker Park) with 25 to 50 claimed businesses before expanding.
 
@@ -17,8 +17,9 @@ Launch in 1 to 2 neighborhoods (for example Logan Square and Wicker Park) with 2
 | Business profiles | Seeded from City of Chicago business license open data. Owners claim via email or phone verification, then edit details. |
 | Partner portal | Web dashboard: edit profile, hours, photos, happy hours, seat count. Mobile-friendly so staff can update from a phone. |
 | Happy hours | Recurring weekly schedule plus a deal description. "On now" filter. |
+| Deals (what's for sale) | Owner posts a deal with an end date. Users see active deals nearby, nearest first. |
 | Live seat availability | Owner sets max occupancy. Staff update open seats with +/- buttons or presets (Open, Filling up, Full). Shows "last updated X min ago". Auto-hides after 2 hours of no update. |
-| Discovery (users) | Map and list view. Filters: open now, happy hour now, seats available, neighborhood. No account needed to browse. |
+| Discovery (users) | "Around me" feed after login: events, deals, happy hours on now, live seats. Neighborhood filter. Map view next. |
 | Venue registration | Business marks itself as event-capable: capacity, space type, amenities, contact. |
 | Hosts / organizers | Host account and profile. Browse event-capable venues and send an inquiry. Venue gets it by email and in the portal. |
 
@@ -34,11 +35,26 @@ Launch in 1 to 2 neighborhoods (for example Logan Square and Wicker Park) with 2
 
 ## 3. Users and Key Flows
 
-1. **Local (third-space seeker):** open app → see map of nearby spots → filter "seats available" or "happy hour now" → get directions.
+1. **Local (third-space seeker):** log in → see events and deals around them, plus happy hours and live seats → open a business → go.
 2. **Venue owner:** find business → claim → verify → set max occupancy and happy hours → update seats during service.
 3. **Host / organizer:** sign up → browse event-capable venues by capacity and amenities → send inquiry → continue by email.
 
-## 4. Tech Plan
+## 4. Testing Scenario
+
+User logs in to see what is going on around them: events, and what's for sale (the deals). Automated in `tests/e2e.cjs`.
+
+## 5. Build Status
+
+| Item | Status |
+| --- | --- |
+| Login (demo accounts, signed session cookie) | Built |
+| Around me feed: events, deals, happy hours now, seats | Built |
+| Business pages and claim (no verification yet) | Built |
+| Partner portal: seats, max occupancy, deals, happy hours | Built |
+| Host: browse venues, publish events | Built |
+| Supabase, real sign-up, map view, host inquiries, admin | Not started |
+
+## 6. Tech Plan
 
 ### Recommended stack
 
@@ -73,7 +89,7 @@ Alternative if the team prefers more control: Next.js + Postgres on Neon + Prism
 - **Seeding:** import Chicago business license data (data.cityofchicago.org), filtered to food, drink and cafe license types, so every business has a profile before it claims.
 - **Roles enforced in the DB** with row-level security: owners can only edit businesses they have claimed.
 
-## 5. Milestones (about 8 weeks, 1 to 2 builders)
+## 7. Milestones (about 8 weeks, 1 to 2 builders)
 
 | Week | Deliverable |
 | --- | --- |
@@ -86,14 +102,14 @@ Alternative if the team prefers more control: Next.js + Postgres on Neon + Prism
 | 7 | Admin tools (approve claims, moderate), analytics, polish |
 | 8 | Pilot launch in 1 to 2 neighborhoods |
 
-## 6. Success Metrics (pilot)
+## 8. Success Metrics (pilot)
 
 - 25+ claimed businesses, 60%+ of them updating seats or happy hours weekly
 - Seat status freshness: median update under 60 minutes during open hours
 - 500+ weekly active locals
 - 20+ host inquiries sent, 25%+ get a venue reply
 
-## 7. Risks
+## 9. Risks
 
 | Risk | Mitigation |
 | --- | --- |
@@ -102,7 +118,7 @@ Alternative if the team prefers more control: Next.js + Postgres on Neon + Prism
 | Fake or contested claims | Verification plus admin approval |
 | Stale data looks broken | Show "last updated", hide stale counts |
 
-## 8. Open Questions
+## 10. Open Questions
 
 1. Which launch neighborhood(s)?
 2. Business categories at launch: bars and cafes only, or also coworking, libraries, bookstores?

@@ -4,7 +4,7 @@
 
 ## Problem
 
-Small businesses in Chicago have unused capacity: empty seats, quiet hours and event space. People looking for third spaces, and hosts looking for venues, have no single local place to find them in real time.
+Small businesses in Chicago have unused capacity (empty seats, quiet hours, event space) and deals nobody nearby hears about. Locals have no single place to see **what sales, deals and events are going on around them**, right now. Hosts looking for venues have the same gap.
 
 > Draft: problem statement to be expanded.
 
@@ -28,14 +28,51 @@ See [docs/MVP.md](docs/MVP.md) for MVP scope and tech plan.
 - Businesses post happy hour times and deals
 - Users browse what is on now and nearby
 
-### 3. Live Seat Availability
+### 3. Deals (what's for sale)
+- Businesses post sales and deals with an end date
+- Users see active deals around them, nearest first
+
+### 4. Live Seat Availability
 - Business sets max occupancy
 - Business controls live seat count shown to users
 
-### 4. Venue Registration
+### 5. Venue Registration
 - Register where an event is hosted
 - Venue details: space, capacity, amenities
 
-### 5. Hosts / Organizers
+### 6. Hosts / Organizers
 - Hosts can be independent of the venue
 - Hosts provide event details or describe the space they need
+
+## Testing Scenario
+
+1. User logs in to see what is going on around them:
+   - Events
+   - What's for sale: the deals
+
+Automated in `tests/e2e.cjs`, along with the owner (seats, deals, claim) and host (publish event) flows.
+
+## Run the Prototype
+
+Requires Node.js 20+.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and use a demo account (password `chicago`):
+
+| Account | Role |
+| --- | --- |
+| local@chi-init.demo | Local looking for a third space |
+| owner@chi-init.demo | Business owner (Luna Cafe) |
+| host@chi-init.demo | Event host / organizer |
+
+Reset demo data with `npm run seed`. Run the end-to-end test against a running app with `BASE_URL=http://localhost:3000 npm run test:e2e`.
+
+### Prototype notes
+
+- Data lives in a local JSON file (`.data/db.json`) built from fictional seed data in `lib/seed.ts`. The plan is to move to Supabase (see `docs/MVP.md`).
+- Login uses demo accounts only. No sign-up, no claim verification yet.
+- Set `SESSION_SECRET` before deploying anywhere public.
