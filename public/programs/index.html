@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program finder demo</title>
+<meta name="claude:search" content="A clickable three-screen prototype for finding Chicago small business programs. An owner answers four questions, sees likely programs sorted by closing date with a quoted source line and a closing bar, opens a checklist and marks an application status, and a city view shows a funnel table of sample data that updates live. Styled like transit wayfinding signs: a navy band on paper with blue, red and green status edges. Also called a grant finder, program navigator or eligibility matcher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFBF8,#0E1525);--ink:light-dark(#14213D,#ECEFF5);--muted:light-dark(#4B5566,#A7B0C0);
+--lake:light-dark(#21689A,#7CB9E8);--brick:light-dark(#B5382F,#F28B82);--prairie:light-dark(#3D7A4F,#86C99A);
+--fog:light-dark(#E4E7EC,#2A3550);--row:light-dark(#FFFFFF,#141D31);--band:light-dark(#14213D,#1A2847);--on:#FBFBF8;
+--h:'Archivo',ui-sans-serif,system-ui,sans-serif;--b:'Source Sans 3',ui-sans-serif,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--b);overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,5.2vw,44px)}
+h2{font-size:clamp(22px,3vw,26px)}
+h3{font-size:20px}
+p{margin:0}
+q{font-style:italic}
+a{color:var(--lake);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lake);outline-offset:2px}
+.top :focus-visible,.sign :focus-visible{outline-color:var(--on)}
+.wrap{max-width:720px;margin:0 auto;padding-inline:max(16px,4vw)}
+.wide{max-width:1040px}
+.top{background:var(--band);color:var(--on)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding-block:4px}
+.brand{font:700 19px var(--h);color:var(--on);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.proto{font-size:14px;opacity:.82}
+nav{margin-left:auto;display:flex;gap:2px}
+nav a{color:var(--on);text-decoration:none;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600}
+nav a[aria-current]{background:rgba(251,251,248,.16)}
+.sign{background:var(--band);color:var(--on);padding-block:18px 30px;border-top:1px solid rgba(251,251,248,.14)}
+.sign h1{color:var(--on)}
+.sign p{margin-top:10px;opacity:.88}
+.signrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
+.lang{display:inline-flex;border:1.5px solid rgba(251,251,248,.55);border-radius:6px;overflow:hidden;flex:none}
+.lang button{background:none;color:var(--on);border:0;min-width:52px;min-height:44px;font:600 15px var(--b);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--on);color:#14213D}
+form{display:grid;gap:18px;padding-block:26px 30px}
+.field{display:grid;gap:6px}
+label,legend{font-weight:600}
+select{font:16px var(--b);min-height:48px;width:100%;padding:8px 12px;border:1.5px solid var(--muted);border-radius:6px;background:var(--row);color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border:1.5px solid var(--fog);border-radius:6px;background:var(--row);cursor:pointer;font-weight:400}
+.opt:has(input:checked){border-color:var(--lake);box-shadow:inset 0 0 0 1px var(--lake)}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--lake)}
+.btn{font:600 17px var(--b);min-height:48px;padding:8px 20px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.small{font-size:15px;min-height:44px;padding:6px 14px}
+.note{color:var(--muted);font-size:15px}
+.results{padding-bottom:40px}
+.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-top:2px solid var(--ink);padding-top:20px;margin-bottom:6px}
+.prog{background:var(--row);border:1px solid var(--fog);border-left:6px solid var(--edge,var(--lake));padding:16px 18px;margin-top:14px;display:grid;gap:10px}
+.prog.off{background:none}
+.prog.stat{margin-top:0}
+.top3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+.top3 a{color:inherit}
+.tag{font-weight:600;font-size:15px;color:var(--tag,var(--lake))}
+.bar{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:10px;background:var(--fog);border-radius:5px;overflow:hidden}
+.track.unknown{background:repeating-linear-gradient(90deg,var(--fog) 0 10px,transparent 10px 16px)}
+.fill{height:100%;background:var(--edge,var(--lake));border-radius:5px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.left{font-weight:600;font-size:15px;white-space:nowrap}
+blockquote{margin:0;padding:2px 0 2px 12px;border-left:3px solid var(--fog)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+details.closed{margin-top:24px;border-top:1px solid var(--fog);padding-top:4px}
+summary{cursor:pointer;font:700 19px var(--h);min-height:44px;display:flex;align-items:center}
+.ok{color:var(--prairie);font-weight:600}
+.page{padding-block:20px 48px;display:grid;gap:16px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.lead{font-size:19px}
+.check{list-style:none;margin:0;padding:0;border-top:1px solid var(--fog)}
+.check li{padding:10px 0;border-bottom:1px solid var(--fog);display:grid;gap:4px}
+.check label{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--prairie)}
+.src{font-size:15px;color:var(--muted);padding-left:34px}
+.consent{background:var(--row);border:1px solid var(--fog);padding:14px 16px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.live{min-height:26px;font-weight:600;color:var(--prairie)}
+.link{background:none;border:0;padding:0 4px;color:var(--lake);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font:600 14px var(--b);padding:5px 10px;border-radius:4px;background:#B5382F;color:#fff}
+.pill{font:600 14px var(--b);padding:4px 10px;border-radius:4px;border:1.5px solid rgba(251,251,248,.55)}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;padding-block:8px}
+.ins p+p{margin-top:6px}
+.big{font:700 clamp(44px,7vw,64px)/1 var(--h);color:var(--brick)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--fog)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-size:15px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+td.hot{color:var(--brick);font-weight:700}
+.plus{font-size:13px;color:var(--prairie);font-weight:700;margin-left:4px}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:12px 0;border-bottom:1px solid var(--fog);display:grid;gap:2px}
+.flag{color:var(--brick);font-weight:600;font-size:15px}
+.ver{color:var(--prairie);font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--fog);padding-block:22px 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+footer .note{max-width:640px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--fog)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="#find">Program finder</a>
+<span class="proto">Prototype · not a City of Chicago site</span>
+<nav aria-label="Views"><a href="#find" id="nav-find">Owner view</a><a href="#city" id="nav-city">City view</a></nav>
+</div></header>
+<main id="app"><div class="wrap page"><p>Loading the demo…</p></div></main>
+<footer><div class="wrap wide">
+<p class="note">Prototype for discussion. Not a City of Chicago website and not endorsed by the City. Program facts checked Dec 12, 2026; confirm each on the official page before relying on it.</p>
+<button type="button" class="btn ghost small" id="reset">Reset demo</button>
+</div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const now=new Date();
+const TODAY=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const D=(y,m,d)=>new Date(y,m-1,d);
+const DAY=864e5;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const L={
+en:{title:'Find city programs for your business',sample:'Sample business: Sample Bakery, Little Village. Not a real business.',
+where:'Where is your business?',kind:'What kind of business?',size:'How many people work there?',need:'What do you need?',needHint:'Pick any that apply.',
+t_food:'Bakery or food',t_rest:'Restaurant or bar',t_shop:'Shop or retail',t_svc:'Salon or personal services',t_other:'Other',
+s1:'1–5',s2:'6–20',s3:'21–50',s4:'51 or more',
+n_money:'Money for improvements',n_space:'Space or pop-up',n_coaching:'Coaching',n_digital:'Digital help',
+show:'Show my programs',count1:'1 program likely fits you',countN:'{n} programs likely fit you',sorted:'Sorted by closing date',
+likely:'Likely fit. The program decides eligibility.',why:'Why it fits:',from:'From the city’s page:',source:'Source',start:'Start checklist',checked:'Checked Dec 12, 2026',
+closedHead:'Not open right now ({n})',closedNote:'Closed this year, or not open to owners yet.',alert:'Alert me when it reopens',alerted:'Alert saved. This prototype doesn’t send messages.',
+empty:'No open programs match right now. Here are the ones that closed this year, and we can alert you when they reopen.',
+closes:'Closes {d}',left:'{n} days left',left1:'1 day left',today:'Closes today',window:'Opens by district, 30 days at a time',checkCal:'Check your district’s dates',rolling:'Rolling, no deadline',closed:'Closed {d}',formClosed:'Interest form closed {d}',notopen:'Owner sign-up not announced',
+side_sw:'Southwest Side',side_w:'West Side',side_n:'North Side',
+whySide:'{hood} is on the {side}, where this fund pays for corridor projects',whyStreet:'Your business is on {street}',
+whyTif:'Covers TIF districts (areas where the city reinvests property taxes locally). Check whether your building is in one',
+whyFood:'Food business',whyNeed_money:'You need money for improvements',whyNeed_space:'You asked for space or a pop-up',whyNeed_coaching:'You asked for coaching',whyNeed_digital:'You asked for digital help',esNote:''},
+es:{title:'Encuentre programas de la ciudad para su negocio',sample:'Negocio de ejemplo: Sample Bakery, Little Village. No es un negocio real.',
+where:'¿Dónde está su negocio?',kind:'¿Qué tipo de negocio es?',size:'¿Cuántas personas trabajan ahí?',need:'¿Qué necesita?',needHint:'Elija todas las que apliquen.',
+t_food:'Panadería o comida',t_rest:'Restaurante o bar',t_shop:'Tienda',t_svc:'Salón o servicios personales',t_other:'Otro',
+s1:'1–5',s2:'6–20',s3:'21–50',s4:'51 o más',
+n_money:'Dinero para mejoras',n_space:'Local o tienda temporal',n_coaching:'Asesoría',n_digital:'Ayuda digital',
+show:'Ver mis programas',count1:'1 programa probablemente le sirve',countN:'{n} programas probablemente le sirven',sorted:'Ordenados por fecha de cierre',
+likely:'Probablemente le sirve. El programa decide quién califica.',why:'Por qué le sirve:',from:'De la página de la ciudad:',source:'Fuente',start:'Empezar la lista',checked:'Revisado el 12 dic 2026',
+closedHead:'No disponibles ahora ({n})',closedNote:'Cerraron este año o aún no abren para dueños de negocio.',alert:'Avísenme cuando vuelva a abrir',alerted:'Aviso guardado. Este prototipo no envía mensajes.',
+empty:'Ningún programa abierto coincide por ahora. Estos cerraron este año; podemos avisarle cuando vuelvan a abrir.',
+closes:'Cierra el {d}',left:'Quedan {n} días',left1:'Queda 1 día',today:'Cierra hoy',window:'Abre por distrito, 30 días a la vez',checkCal:'Revise las fechas de su distrito',rolling:'Abierto todo el año, sin fecha límite',closed:'Cerró el {d}',formClosed:'El formulario de interés cerró el {d}',notopen:'Aún no se anuncia cómo inscribirse',
+side_sw:'lado suroeste',side_w:'lado oeste',side_n:'lado norte',
+whySide:'{hood} está en el {side}, donde este fondo paga proyectos en corredores comerciales',whyStreet:'Su negocio está en {street}',
+whyTif:'Cubre distritos TIF (zonas donde la ciudad reinvierte localmente los impuestos a la propiedad). Revise si su edificio está en uno',
+whyFood:'Negocio de comida',whyNeed_money:'Necesita dinero para mejoras',whyNeed_space:'Pidió un local o tienda temporal',whyNeed_coaching:'Pidió asesoría',whyNeed_digital:'Pidió ayuda digital',
+esNote:'La información de cada programa está en inglés, como en las páginas oficiales.'}};
+
+const PLACES=[
+{id:'lv26',label:'26th St & Kedzie Ave, Little Village',hood:'Little Village',side:'sw',street:'26th Street',corr:['26th']},
+{id:'wgp',label:'Madison St & Pulaski Rd, West Garfield Park',hood:'West Garfield Park',side:'w',street:'Madison Street',corr:[]},
+{id:'aus',label:'Chicago Ave & Central Ave, Austin',hood:'Austin',side:'w',street:'Chicago Avenue',corr:[]},
+{id:'and',label:'Clark St & Foster Ave, Andersonville',hood:'Andersonville',side:'n',street:'Clark Street',corr:[]}];
+const TYPES=['food','rest','shop','svc','other'];
+const SIZES=['s1','s2','s3','s4'];
+const NEEDS=['money','space','coaching','digital'];
+
+const NOF='https://www.chicago.gov/city/en/sites/neighborhood-opportunity-fund/home.html';
+const NOFA='https://www.chicago.gov/city/en/sites/neighborhood-opportunity-fund/home/Apply.html';
+const NOFM='https://www.chicago.gov/content/dam/city/sites/neighborhood-opportunity-fund/pdfs/NOF_Program_Manual_9.18.25.pdf';
+const NOFD='https://www.chicago.gov/content/dam/city/sites/neighborhood-opportunity-fund/pdfs/NOF_deck.pdf';
+const SBIF='https://www.chicago.gov/city/en/sites/small-business-improvement-fund/home.html';
+const SBIFE='https://chicago.gov/city/en/sites/small-business-improvement-fund/home/eligibility.html';
+const SBIFP='https://www.chicago.gov/content/dam/city/depts/dcd/sbif/june25sbif.pdf';
+const NBDC='https://chicago.gov/city/en/depts/bacp/sbc/neighborhoodbusinessdevcenters.html';
+const NBDCR='https://www.chicago.gov/city/en/depts/bacp/provdrs/business_support_tools/news/2023/march/businessserviceorganizationsgetfunding.html';
+const MKT='https://www.chicago.gov/city/en/sites/bacp-recovery-plan/home/neighborhoodmarketgrantprogram.html';
+const SLW='https://www.chicago.gov/city/en/depts/bacp/provdrs/business_support_tools/news/2026/march/announcedelegateagencyforthesouthlawndalesmallbusinessstorefrontactivationprogram.html';
+const SLWP='https://www.chicago.gov/city/en/sites/bacp-recovery-plan/home/southlawndakesmallbusinessstorefrontactivationprogram.html';
+const TECH='https://www.chicago.gov/city/en/sites/digital-equity-council/home/small-business-technology-enhancement-program-rfp.html';
+const TECHR='https://www.chicago.gov/content/dam/city/sites/digital-equity-council/pdf/69292_Small%20Business%20Technology%20Skills%20Enhancement%20Program%20Rerelease.pdf';
+
+const P=[
+{id:'nof',name:'Neighborhood Opportunity Fund',short:'Neighborhood Opp. Fund',
+benefit:'Pays up to 75% of eligible project costs, up to $250,000, for building projects on eligible commercial corridors.',
+needs:['money'],sides:['s','sw','w'],kind:'dated',open:D(2026,11,13),close:D(2027,2,16),
+when:'Applications are accepted all year and reviewed each quarter. Feb 16, 2027 is the Q1 2027 deadline.',
+quote:'NOF grant projects must be located on an NOF eligible or priority commercial corridor.',src:NOFA,
+rules:NOF,apply:['Open the official application',NOFA],contact:'NOF@CityofChicago.org',
+check:[
+['Confirm your address is on an eligible corridor','To confirm your property is eligibile, email NOF@CityofChicago.org with the full address.',NOFA],
+['Proof that you control the site','Proof of site control is required to complete the NOF application process.',NOFA],
+['Attend or watch an information session','…applicants are required to attend an online or in-person information session or watch a pre-recorded one.',NOFM],
+['Apply online through the city’s Submittable portal','All applications must be completed through DPD’s online platform on Submittable.com.',NOFD]]},
+{id:'sbif',name:'Small Business Improvement Fund',short:'Small Biz Improvement',
+benefit:'Pays back 30% to 90% of permanent building improvements, up to $150,000 for commercial properties.',
+needs:['money'],tif:true,kind:'window',
+when:'Each TIF district with funds opens for 30 days at a time on a monthly rollout. Check the rollout calendar for your district’s next window.',
+quote:'Each month marks a new 30-day period in which SBIF districts with available funds open for applications.',src:SBIFP,
+rules:SBIF,apply:['Open the official application',SBIF],
+check:[
+['Check that your building is in a TIF district with SBIF funds',null,SBIFE],
+['Line up money to pay for the work first. SBIF pays you back after.','…project participants should be prepared with financing to support the cost of the permanent building improvements.',SBIFP],
+['Apply before 5 pm on the last day of your district’s window','Applications received after 5pm on the last day of the acceptance period will not be eligible.',SBIFP]]},
+{id:'help',name:'Neighborhood Business Development Centers',short:'Free business help (NBDC)',
+benefit:'Free one-on-one help from a local business organization with business plans, licenses and permits, and marketing.',
+needs:['coaching'],kind:'rolling',help:true,
+when:'Free and ongoing. The city is replacing this program with the Neighborhood Business Network; its new partners have not been announced.',
+quote:'…no-cost hyperlocal business development assistance to entrepreneurs and business owners throughout the city.',src:NBDCR,
+rules:NBDC,apply:['Find your local center',NBDC],check:[]},
+{id:'market',name:'Neighborhood Market Grant Program',short:'Food grant',
+benefit:'One-time grants of up to $10,000 for small food and drink businesses and farmers markets in priority areas.',
+needs:['money'],types:['food','rest'],kind:'dated',open:null,close:D(2026,10,5),
+when:'The program page lists Oct 5, 2026 at 5 pm. The launch announcement said Sept 25, 2026.',
+quote:'Eligible applicants are small retail food and beverage business owners and farmers market operators that operate a storefront or market physically located in priority geographies.',src:MKT,
+rules:MKT,apply:['Open the official page',MKT],contact:'granthelp@a4cb.org · (312) 275-3000',check:[]},
+{id:'store',name:'South Lawndale Small Business Storefront Activation',short:'Storefront pop-ups',
+benefit:'Pop-up shops in vacant storefronts on 26th Street and Cermak Road, with one-on-one coaching, run by the Little Village Chamber of Commerce with Latinos Progresando.',
+needs:['space','coaching'],corr:['26th','cermak'],kind:'form',close:D(2026,5,31),
+when:'The business interest form closed May 31, 2026.',
+quote:'…participating businesses will receive one-on-one coaching',src:SLW,
+rules:SLWP,apply:['Open the official page',SLWP],contact:'BACPEconomicRecovery@cityofchicago.org',check:[]},
+{id:'tech',name:'Small Business Technology Enhancement Program',short:'Technology program',
+benefit:'Digital skills coaching and devices for small businesses, delivered through local organizations.',
+needs:['digital'],kind:'notopen',
+when:'The request for proposals from organizations was cancelled and re-released, due July 21, 2026. Its contract period runs through Dec 31, 2026. How owners sign up has not been announced.',
+quote:null,src:TECHR,rules:TECH,apply:['Open the official page',TECH],check:[]}];
+
+const CITY=[
+{id:'nof',m:48,o:31,s:14,u:9},
+{id:'sbif',m:52,o:26,s:8,u:5},
+{id:'help',m:41,o:22,s:9,u:null},
+{id:'market',m:38,closed:true},
+{id:'store',m:23,closed:true}];
+
+const LOG=[
+['nof','Next deadline listed as Feb 16, 2027 (Q1 2027). The Nov 13, 2026 round has closed.',false],
+['market','The program page says Oct 5, 2026. The launch announcement said Sept 25, 2026.',true],
+['tech','The organization RFP (#63171) was cancelled and re-released as #69292. Owner sign-up still not announced.',false],
+['store','The business interest form closed May 31, 2026.',false]];
+
+const OPTS={grant:[['none','Not started'],['started','Started'],['submitted','Submitted'],['approved','Approved'],['notapproved','Not approved']],
+help:[['none','Not yet'],['contacted','Contacted a center'],['helped','Got help']]};
+const opts=p=>p.help?OPTS.help:OPTS.grant;
+const stLabel=(p,v)=>(opts(p).find(o=>o[0]===v)||['',''])[1];
+
+const DEF={place:'lv26',type:'food',size:'s1',needs:['money','coaching']};
+const S={lang:'en',view:'find'};
+const snap=f=>({place:f.place,type:f.type,size:f.size,needs:new Set(f.needs)});
+const T=(k,v={})=>(L[S.lang][k]??L.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+const fd=d=>new Intl.DateTimeFormat(S.lang==='es'?'es-US':'en-US',{month:'short',day:'numeric',year:'numeric'}).format(d);
+
+function fits(p,f){
+const pl=PLACES.find(x=>x.id===f.place);
+const nd=p.needs.filter(n=>f.needs.has(n));
+if(!nd.length)return null;
+if(p.types&&!p.types.includes(f.type))return null;
+if(p.sides&&!p.sides.includes(pl.side))return null;
+if(p.corr&&!p.corr.some(c=>pl.corr.includes(c)))return null;
+const why=[];
+if(p.sides)why.push(T('whySide',{hood:pl.hood,side:T('side_'+pl.side)}));
+if(p.corr)why.push(T('whyStreet',{street:pl.street}));
+if(p.tif)why.push(T('whyTif'));
+if(p.types)why.push(T('whyFood'));
+nd.forEach(n=>why.push(T('whyNeed_'+n)));
+return why;
+}
+function st(p){
+if(p.kind==='dated'){
+if(TODAY>p.close)return{open:false,label:T('closed',{d:fd(p.close)})};
+const left=Math.round((p.close-TODAY)/DAY);
+const pct=p.open?Math.min(100,Math.max(3,(TODAY-p.open)/(p.close-p.open)*100)):50;
+return{open:true,dated:true,soon:left<=14,ord:0,t:+p.close,label:T('closes',{d:fd(p.close)}),leftLabel:left===0?T('today'):left===1?T('left1'):T('left',{n:left}),pct};
+}
+if(p.kind==='window')return{open:true,win:true,ord:1,label:T('window')};
+if(p.kind==='rolling')return{open:true,ord:2,label:T('rolling')};
+if(p.kind==='form')return{open:false,label:T('formClosed',{d:fd(p.close)})};
+return{open:false,label:T('notopen')};
+}
+function compute(){
+const open=[],closed=[];
+for(const p of P){const why=fits(p,S.sub);if(!why)continue;const s=st(p);(s.open?open:closed).push({p,why,s})}
+open.sort((a,b)=>a.s.ord-b.s.ord||(a.s.t||0)-(b.s.t||0));
+return{open,closed};
+}
+function markMatched(){const r=compute();[...r.open,...r.closed].forEach(x=>S.ses.matched.add(x.p.id))}
+function fresh(){S.f=snap(DEF);S.sub=snap(DEF);S.alerts=new Set();S.checks={};S.ses={matched:new Set(),opened:new Set(),status:{},consent:null};markMatched()}
+function edge(p,s){
+const v=S.ses.status[p.id]?.v;
+if(['submitted','approved','notapproved','helped'].includes(v))return['var(--prairie)','var(--prairie)',stLabel(p,v)];
+if(!s.open)return['var(--fog)','var(--muted)',s.label];
+const c=s.soon?'var(--brick)':'var(--lake)';
+return[c,c,s.label];
+}
+function barHTML(s,anim){
+if(s.dated&&s.open){const w=s.pct.toFixed(1);return`<div class="bar"><div class="track" role="img" aria-label="${esc(s.leftLabel)}"><div class="fill" data-w="${w}" style="width:${anim?0:w}%"></div></div><span class="left">${esc(s.leftLabel)}</span></div>`}
+if(s.win)return`<div class="bar"><div class="track unknown" aria-hidden="true"></div><span class="left">${esc(T('checkCal'))}</span></div>`;
+return'';
+}
+function cardHTML({p,why,s},anim){
+const [ec,tc,lab]=edge(p,s);
+return`<article class="prog" style="--edge:${ec};--tag:${tc}">
+<div class="top3"><h3>${esc(p.name)}</h3><span class="tag">${esc(lab)}</span></div>
+${barHTML(s,anim)}
+<p>${esc(p.benefit)}</p>
+<p><b>${esc(T('why'))}</b> ${why.map(esc).join(' · ')}</p>
+${p.quote?`<blockquote><span class="note">${esc(T('from'))}</span> <q>${esc(p.quote)}</q></blockquote>`:''}
+<div class="meta"><span>${esc(T('checked'))} · <a href="${p.src}">${esc(T('source'))} ↗</a></span><a class="btn small" href="#${p.id}">${esc(T('start'))}</a></div>
+</article>`;
+}
+function closedHTML({p,s}){
+const on=S.alerts.has(p.id);
+return`<article class="prog off" style="--edge:var(--fog);--tag:var(--muted)">
+<div class="top3"><h3><a href="#${p.id}">${esc(p.name)}</a></h3><span class="tag">${esc(s.label)}</span></div>
+<p>${esc(p.benefit)}</p>
+<div class="meta"><a href="${p.rules}">${esc(T('source'))} ↗</a>${on?`<span class="ok" tabindex="-1" id="ok-${p.id}">${esc(T('alerted'))}</span>`:`<button type="button" class="btn ghost small" data-alert="${p.id}">${esc(T('alert'))}</button>`}</div>
+</article>`;
+}
+function resultsHTML(anim){
+const {open,closed}=compute();
+let h=`<div class="res-head"><h2 id="res-h" tabindex="-1">${esc(open.length===1?T('count1'):T('countN',{n:open.length}))}</h2><span class="note">${esc(T('sorted'))}</span></div><p class="note">${esc(T('likely'))}${S.lang==='es'?' '+esc(T('esNote')):''}</p>`;
+h+=open.length?open.map(r=>cardHTML(r,anim)).join(''):`<p>${esc(T('empty'))}</p>`;
+if(closed.length)h+=`<details class="closed" id="closed"${open.length?'':' open'}><summary>${esc(T('closedHead',{n:closed.length}))}</summary><p class="note">${esc(T('closedNote'))}</p>${closed.map(closedHTML).join('')}</details>`;
+return h;
+}
+function grow(){
+const fs=$$('.fill');
+if(reduce){fs.forEach(x=>x.style.width=x.dataset.w+'%');return}
+requestAnimationFrame(()=>requestAnimationFrame(()=>fs.forEach(x=>x.style.width=x.dataset.w+'%')));
+}
+function viewFind(anim){
+const f=S.f;
+const opt=(vals,cur,lab)=>vals.map(v=>`<option value="${v}"${v===cur?' selected':''}>${esc(lab(v))}</option>`).join('');
+app.innerHTML=`<section class="sign"><div class="wrap"><div class="signrow"><h1 tabindex="-1">${esc(T('title'))}</h1><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="${S.lang==='en'}">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="${S.lang==='es'}">ES</button></div></div><p>${esc(T('sample'))}</p></div></section>
+<div class="wrap"><form id="intake" novalidate>
+<div class="field"><label for="place">${esc(T('where'))}</label><select id="place">${opt(PLACES.map(x=>x.id),f.place,id=>PLACES.find(x=>x.id===id).label)}</select></div>
+<div class="field"><label for="type">${esc(T('kind'))}</label><select id="type">${opt(TYPES,f.type,v=>T('t_'+v))}</select></div>
+<div class="field"><label for="size">${esc(T('size'))}</label><select id="size">${opt(SIZES,f.size,v=>T(v))}</select></div>
+<fieldset><legend>${esc(T('need'))} <span class="note">${esc(T('needHint'))}</span></legend><div class="opts">${NEEDS.map(n=>`<label class="opt" for="need-${n}"><input type="checkbox" id="need-${n}" value="${n}"${f.needs.has(n)?' checked':''}>${esc(T('n_'+n))}</label>`).join('')}</div></fieldset>
+<div><button type="submit" class="btn">${esc(T('show'))}</button></div>
+</form>
+<section id="results" class="results">${resultsHTML(anim)}</section></div>`;
+if(anim)grow();
+}
+const confirmText=(p,c)=>`Marked as ${stLabel(p,c.v).toLowerCase()} · ${c.t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`;
+function consentHTML(){
+const c=S.ses.consent;
+if(c===null)return`<div class="consent" id="consent" tabindex="-1"><p><b>Share anonymous counts with the City of Chicago?</b> You can change this anytime.</p><div class="row"><button type="button" class="btn small" data-consent="yes">Share counts</button><button type="button" class="btn ghost small" data-consent="no">Don’t share</button></div></div>`;
+return`<p class="note" id="consent" tabindex="-1">Sharing anonymous counts with the city: <b>${c?'on':'off'}</b>. <button type="button" class="link" data-consent="${c?'no':'yes'}">${c?'Turn off':'Turn on'}</button></p>`;
+}
+function viewProg(id){
+const p=P.find(x=>x.id===id),s=st(p);
+S.ses.opened.add(id);
+const cur=S.ses.status[id];
+const ck=S.checks[id]||(S.checks[id]=new Set());
+const [ec,tc,lab]=edge(p,s);
+const list=p.check.length?`<ul class="check">${p.check.map((c,i)=>`<li><label for="ck-${i}"><input type="checkbox" id="ck-${i}" data-ck="${i}"${ck.has(i)?' checked':''}><span>${esc(c[0])}</span></label><span class="src">${c[1]?`<q>${esc(c[1])}</q> `:''}<a href="${c[2]}">${c[1]?'Source':'From the program page'} ↗</a></span></li>`).join('')}</ul>`:`<p>The program page doesn’t list documents. Check with the program.</p>`;
+const track=s.open?`${consentHTML()}<fieldset><legend>Where are you with this?</legend><div class="opts">${opts(p).map(([v,l])=>`<label class="opt" for="st-${v}"><input type="radio" name="st" id="st-${v}" value="${v}"${(cur?cur.v:'none')===v?' checked':''}>${esc(l)}</label>`).join('')}</div></fieldset><p class="live" id="live" aria-live="polite">${cur?esc(confirmText(p,cur)):''}</p>`:`<p class="note">This program isn’t open right now. Use “Alert me when it reopens” on the results list.</p>`;
+app.innerHTML=`<div class="wrap page">
+<a class="back" href="#find">← Back to results</a>
+<h1 tabindex="-1">${esc(p.name)}</h1>
+<p class="lead">${esc(p.benefit)}</p>
+<div class="prog stat" style="--edge:${ec};--tag:${tc}"><span class="tag">${esc(lab)}</span>${barHTML(s,false)}<p class="note">${esc(p.when)}</p></div>
+<p class="note">${esc(T('likely'))} <a href="${p.rules}">Official rules ↗</a></p>
+<h2>Before you apply</h2>
+${list}
+${p.contact?`<p class="note">Questions: ${esc(p.contact)}</p>`:''}
+<p><a class="btn" href="${p.apply[1]}">${esc(p.apply[0])} ↗</a></p>
+${track}
+</div>`;
+}
+function adds(id){
+if(S.ses.consent!==true)return{m:0,o:0,s:0,u:0};
+const v=S.ses.status[id]?.v;
+return{m:+S.ses.matched.has(id),o:+S.ses.opened.has(id),s:+['started','submitted','approved','notapproved','contacted','helped'].includes(v),u:+['submitted','approved','notapproved'].includes(v)};
+}
+function sessionLine(){
+const any=S.ses.opened.size||Object.keys(S.ses.status).length;
+if(S.ses.consent===true)return'Sample numbers for the demo, plus this session’s activity, marked +1.';
+if(S.ses.consent===false)return'Sample numbers for the demo. This session isn’t counted: the owner chose not to share.';
+return any?'Sample numbers for the demo. This session isn’t counted yet: the owner hasn’t answered the sharing question.':'Sample numbers for the demo. Try the owner view, then come back: this table updates.';
+}
+function viewCity(){
+const rows=CITY.map(r=>{const p=P.find(x=>x.id===r.id),a=adds(r.id);return{...r,p,a,M:r.m+a.m,O:r.closed?null:r.o+a.o,St:r.closed?null:r.s+a.s,U:r.closed||r.u===null?null:r.u+a.u}});
+const worst=rows.filter(r=>!r.closed).reduce((w,r)=>{const d=1-r.O/r.M;return d>w.d?{r,d}:w},{r:null,d:-1});
+const shut=rows.filter(r=>r.closed).reduce((t,r)=>t+r.M,0);
+const cell=(v,a,hot)=>v===null?'<td>—</td>':`<td${hot?' class="hot"':''}>${v}${a?'<span class="plus">+1</span>':''}</td>`;
+app.innerHTML=`<section class="sign"><div class="wrap wide"><div class="signrow"><h1 tabindex="-1">Program reach</h1><div class="badges"><span class="badge">Sample data</span><span class="pill">Pilot: Little Village</span></div></div><p>${esc(sessionLine())}</p></div></section>
+<div class="wrap wide page">
+<div class="ins"><div><p class="big">${Math.round(worst.d*100)}%</p><p>of owners matched to the ${esc(worst.r.p.name)} never opened it: the biggest drop, from matched to opened.</p></div><div><p class="big">${shut}</p><p>owners were matched to programs that had already closed before they could apply.</p></div></div>
+<table class="stack"><thead><tr><th>Program</th><th>Matched</th><th>Opened</th><th>Started</th><th>Submitted</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.p.short)}${r.closed?' <span class="note">closed</span>':''}</td>${cell(r.M,r.a.m)}${cell(r.O,r.a.o,r===worst.r)}${cell(r.St,r.a.s)}${cell(r.U,r.a.u)}</tr>`).join('')}</tbody></table>
+<p class="note">Aggregate only: no owner or business names. For free business help, Started means the owner contacted a center.</p>
+<h2>Recently checked</h2>
+<ul class="log">${LOG.map(([id,txt,flag])=>{const p=P.find(x=>x.id===id);return`<li><span class="${flag?'flag':'ver'}">${flag?'Flagged: pages disagree':'Re-verified'}</span><span><b>${esc(p.name)}.</b> ${esc(txt)} <a href="${p.rules}">Source ↗</a></span></li>`}).join('')}</ul>
+<p class="note">Program pages checked Dec 12, 2026.</p>
+</div>`;
+}
+let first=true;
+function route(){
+const h=decodeURIComponent(location.hash.slice(1));
+const v=P.some(p=>p.id===h)?h:h==='city'?'city':'find';
+S.view=v;
+if(v==='find')viewFind(first);else if(v==='city')viewCity();else viewProg(v);
+const cityOn=v==='city';
+for(const [el,on] of [[$('#nav-find'),!cityOn],[$('#nav-city'),cityOn]])on?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current');
+if(!first){window.scrollTo(0,0);$('h1',app)?.focus({preventScroll:true})}
+first=false;
+}
+app.addEventListener('click',e=>{
+const b=e.target.closest('[data-lang],[data-alert],[data-consent]');
+if(!b)return;
+if(b.dataset.lang){S.lang=b.dataset.lang;document.documentElement.lang=S.lang;viewFind(false);$(`[data-lang="${S.lang}"]`).focus()}
+else if(b.dataset.alert){const id=b.dataset.alert;S.alerts.add(id);$('#results').innerHTML=resultsHTML(false);const d=$('#closed');if(d)d.open=true;$('#ok-'+id)?.focus()}
+else if(b.dataset.consent){S.ses.consent=b.dataset.consent==='yes';$('#consent').outerHTML=consentHTML();$('#consent').focus()}
+});
+app.addEventListener('change',e=>{
+const t=e.target;
+if(t.id==='place'||t.id==='type'||t.id==='size'){S.f[t.id]=t.value;return}
+if(t.id.startsWith('need-')){t.checked?S.f.needs.add(t.value):S.f.needs.delete(t.value);return}
+if(t.name==='st'){const p=P.find(x=>x.id===S.view);S.ses.status[p.id]={v:t.value,t:new Date()};$('#live').textContent=confirmText(p,S.ses.status[p.id]);return}
+if(t.dataset.ck!==undefined){const set=S.checks[S.view];t.checked?set.add(+t.dataset.ck):set.delete(+t.dataset.ck)}
+});
+app.addEventListener('submit',e=>{e.preventDefault();S.sub=snap(S.f);markMatched();$('#results').innerHTML=resultsHTML(true);grow();$('#res-h').focus()});
+$('#reset').addEventListener('click',()=>{fresh();S.lang='en';document.documentElement.lang='en';first=true;if(location.hash&&location.hash!=='#find')location.hash='find';else route()});
+fresh();
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

@@ -89,6 +89,8 @@ BASE_URL=http://localhost:4173 npm run test:e2e
 
 `netlify.toml` builds with `npm run build` and publishes `dist`. Set **`TAVILY_API_KEY`** in Netlify environment variables so the Entity lookup works.
 
+The program finder demo is a static page in `public/programs/index.html`. It deploys with the dashboard and is served at `/programs/` (locally, after `npm run build && npm run preview`).
+
 ## Prototype limits
 
 - Sign-in is a persona picker, no passwords.
