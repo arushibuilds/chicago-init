@@ -30,7 +30,10 @@ a{color:var(--lake);text-underline-offset:3px}
 .wrap{max-width:720px;margin:0 auto;padding-inline:max(16px,4vw)}
 .wide{max-width:1040px}
 .views{background:var(--band)}
-.views nav{display:flex;gap:4px;padding-top:6px}
+.views .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.views nav{display:flex;gap:4px;padding-top:6px;align-self:flex-end}
+.lang[hidden]{display:none}
+@media(max-width:420px){.views a{padding:0 12px}.lang button{min-width:44px}}
 .views a{color:var(--on);text-decoration:none;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;border-radius:6px 6px 0 0;font-weight:600;font-size:16px}
 .views a:hover{background:rgba(251,251,248,.12)}
 .views a[aria-current]{background:var(--row);color:var(--ink)}
@@ -118,7 +121,7 @@ footer .note{max-width:640px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="-10 -10 20 20"><path d="M0-10L2.5-4.33 8.66-5 5 0 8.66 5 2.5 4.33 0 10-2.5 4.33-8.66 5-5 0-8.66-5-2.5-4.33Z"/></symbol></svg>
 <header>
-<div class="views"><div class="wrap wide"><nav aria-label="Views"><a href="#find" id="nav-find">Owner view</a><a href="#city" id="nav-city">City view</a></nav></div></div>
+<div class="views"><div class="wrap wide"><nav aria-label="Views"><a href="#find" id="nav-find">Owner view</a><a href="#city" id="nav-city">City view</a></nav><div class="lang" id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button></div></div></div>
 <div class="top"><div class="wrap wide">
 <a class="brand" href="#find"><svg class="flagmark" viewBox="0 0 60 36" aria-hidden="true"><rect x="0" y="6" width="60" height="6" fill="#41B6E6"/><rect x="0" y="24" width="60" height="6" fill="#41B6E6"/><g fill="#E4002B"><use href="#star" x="7" y="13" width="10" height="10"/><use href="#star" x="19" y="13" width="10" height="10"/><use href="#star" x="31" y="13" width="10" height="10"/><use href="#star" x="43" y="13" width="10" height="10"/></g></svg><span>Chicago Program Finder</span></a>
 <span class="indep">Independent tool · not a City of Chicago site</span>
@@ -348,7 +351,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>fs.forEach(x=>x.style.width=
 function viewFind(anim){
 const f=S.f;
 const opt=(vals,cur,lab)=>vals.map(v=>`<option value="${v}"${v===cur?' selected':''}>${esc(lab(v))}</option>`).join('');
-app.innerHTML=`<section class="sign"><div class="wrap"><div class="signrow"><h1 tabindex="-1">${esc(T('title'))}</h1><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="${S.lang==='en'}">EN</button><button type="button" data-lang="es" lang="es" aria-pressed="${S.lang==='es'}">ES</button></div></div><p>${esc(T('sample'))}</p></div></section>
+app.innerHTML=`<section class="sign"><div class="wrap"><h1 tabindex="-1">${esc(T('title'))}</h1><p>${esc(T('sample'))}</p></div></section>
 <div class="wrap"><form id="intake" novalidate>
 <div class="field"><label for="place">${esc(T('where'))}</label><select id="place">${opt(PLACES.map(x=>x.id),f.place,id=>PLACES.find(x=>x.id===id).label)}</select></div>
 <div class="field"><label for="type">${esc(T('kind'))}</label><select id="type">${opt(TYPES,f.type,v=>T('t_'+v))}</select></div>
@@ -404,9 +407,9 @@ const shut=rows.filter(r=>r.closed).reduce((t,r)=>t+r.M,0);
 const cell=(v,a,hot)=>v===null?'<td>—</td>':`<td${hot?' class="hot"':''}>${v}${a?'<span class="plus">+1</span>':''}</td>`;
 app.innerHTML=`<section class="sign"><div class="wrap wide"><div class="signrow"><h1 tabindex="-1">Program reach</h1><div class="badges"><span class="badge">Sample data</span><span class="pill">Pilot: Little Village</span></div></div><p>${esc(sessionLine())}</p></div></section>
 <div class="wrap wide page">
-<div class="ins"><div><p class="big">${Math.round(worst.d*100)}%</p><p>of owners matched to the ${esc(worst.r.p.name)} never opened it: the biggest drop, from matched to opened.</p></div><div><p class="big">${shut}</p><p>owners were matched to programs that had already closed before they could apply.</p></div></div>
 <table class="stack"><thead><tr><th>Program</th><th>Matched</th><th>Opened</th><th>Started</th><th>Submitted</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.p.short)}${r.closed?' <span class="note">closed</span>':''}</td>${cell(r.M,r.a.m)}${cell(r.O,r.a.o,r===worst.r)}${cell(r.St,r.a.s)}${cell(r.U,r.a.u)}</tr>`).join('')}</tbody></table>
 <p class="note">Aggregate only: no owner or business names. For free business help, Started means the owner contacted a center.</p>
+<div class="ins"><div><p class="big">${Math.round(worst.d*100)}%</p><p>of owners matched to the ${esc(worst.r.p.name)} never opened it: the biggest drop, from matched to opened.</p></div><div><p class="big">${shut}</p><p>owners were matched to programs that had already closed before they could apply.</p></div></div>
 <h2>Recently checked</h2>
 <ul class="log">${LOG.map(([id,txt,flag])=>{const p=P.find(x=>x.id===id);return`<li><span class="${flag?'flag':'ver'}">${flag?'Flagged: pages disagree':'Re-verified'}</span><span><b>${esc(p.name)}.</b> ${esc(txt)} <a href="${p.rules}">Source ↗</a></span></li>`}).join('')}</ul>
 <p class="note">Program pages checked Dec 12, 2026.</p>
@@ -419,17 +422,19 @@ const v=P.some(p=>p.id===h)?h:h==='city'?'city':'find';
 S.view=v;
 if(v==='find')viewFind(first);else if(v==='city')viewCity();else viewProg(v);
 const cityOn=v==='city';
+langUI();
 for(const [el,on] of [[$('#nav-find'),!cityOn],[$('#nav-city'),cityOn]])on?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current');
 if(!first){window.scrollTo(0,0);$('h1',app)?.focus({preventScroll:true})}
 first=false;
 }
 app.addEventListener('click',e=>{
-const b=e.target.closest('[data-lang],[data-alert],[data-consent]');
+const b=e.target.closest('[data-alert],[data-consent]');
 if(!b)return;
-if(b.dataset.lang){S.lang=b.dataset.lang;document.documentElement.lang=S.lang;viewFind(false);$(`[data-lang="${S.lang}"]`).focus()}
-else if(b.dataset.alert){const id=b.dataset.alert;S.alerts.add(id);$('#results').innerHTML=resultsHTML(false);const d=$('#closed');if(d)d.open=true;$('#ok-'+id)?.focus()}
+if(b.dataset.alert){const id=b.dataset.alert;S.alerts.add(id);$('#results').innerHTML=resultsHTML(false);const d=$('#closed');if(d)d.open=true;$('#ok-'+id)?.focus()}
 else if(b.dataset.consent){S.ses.consent=b.dataset.consent==='yes';$('#consent').outerHTML=consentHTML();$('#consent').focus()}
 });
+function langUI(){document.documentElement.lang=S.lang;for(const x of document.querySelectorAll('#lang [data-lang]'))x.setAttribute('aria-pressed',x.dataset.lang===S.lang);$('#lang').hidden=S.view!=='find'}
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;S.lang=b.dataset.lang;langUI();viewFind(false)});
 app.addEventListener('change',e=>{
 const t=e.target;
 if(t.id==='place'||t.id==='type'||t.id==='size'){S.f[t.id]=t.value;return}
