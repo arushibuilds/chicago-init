@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The cartoon dashboard is a separate app with its own build.
+    "chi-init/**",
   ]),
 ]);
 
