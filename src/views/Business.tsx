@@ -146,6 +146,10 @@ function FootTraffic({ b, state, now }: { b: Business; state: State; now: Date }
           </div>
         </div>
         <div className="mt-3"><WebProfile name={b.name} neighborhood={b.neighborhood} onUse={(p) => patchBiz(b.id, () => ({ description: p.summary, address: p.address || b.address, website: p.website || b.website, source: "tavily-entity" }))} /></div>
+        <a href="/programs/" className="mt-3 block rounded-lg border border-chi-sky bg-sky-50 p-3 text-sm hover:bg-sky-100" data-testid="programs-link">
+          <span className="font-semibold text-chi-navy">Programs you may qualify for →</span>{" "}
+          <span className="text-zinc-600">City grants and support for {b.name}, matched to your business.</span>
+        </a>
       </Card>
 
       <section>

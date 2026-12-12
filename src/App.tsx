@@ -190,6 +190,7 @@ export default function App() {
       </main>
       <footer className="border-t border-zinc-200 py-4 text-center text-xs text-zinc-500">
         Listings researched from the web with Tavily on {formatWhen(RESEARCH_DATE, true)}. Check sources before you go. ·{" "}
+        <a href="/programs/" className="underline">Owners: find city programs</a> ·{" "}
         <button className="underline" onClick={() => { if (confirm("Reset all demo data in this browser?")) resetDemo(); }}>Reset demo</button>
       </footer>
     </div>
