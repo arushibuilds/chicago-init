@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  /* Chicago flag colors */
+  --color-chi-sky: #41b6e6;
+  --color-chi-red: #e4002b;
+  --color-chi-navy: #0b2545;
+}
+
+body {
+  background: #f4f7fb;
+  color: #171717;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

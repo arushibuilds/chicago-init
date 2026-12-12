@@ -1,0 +1,2311 @@
+{
+ "generatedAt": "2026-12-12T19:48:59.656Z",
+ "businesses": [
+  {
+   "name": "Gaslight Coffee Roasters",
+   "neighborhood": "Logan Square",
+   "address": "2385 N. Milwaukee Ave., Chicago, IL 60647",
+   "category": "cafe",
+   "description": "Roomy triangle-building roaster-cafe on Milwaukee Avenue where the free wifi, power outlets and full breakfast/lunch menu suit long, focused morning sessions.",
+   "website": "",
+   "hours": "Mon–Fri 7:00–20:00; Sat 8:00–20:00; Sun 8:00–19:00",
+   "sourceUrl": "https://www.brian-coffee-spot.com/2019/01/28/gaslight-coffee-roasters",
+   "amenities": {
+    "wifi": true,
+    "outlets": true,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Osmium Coffee Bar (Dark Matter)",
+   "neighborhood": "Logan Square",
+   "address": "2521 W. Chicago Ave., Chicago, IL",
+   "category": "cafe",
+   "description": "Dark Matter's Logan Square coffee bar described as a go-to for focused remote work with ample outlets and reliable Wi-Fi.",
+   "website": "https://www.darkmattercoffee.com/pages/mobile-ordering",
+   "hours": "",
+   "sourceUrl": "https://coffeevogue.com/best-coffee-shops-remote-work-chicago",
+   "amenities": {
+    "wifi": true,
+    "outlets": true,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Cafe Mustache",
+   "neighborhood": "Logan Square",
+   "address": "2313 N. Milwaukee Ave., Chicago, IL 60647",
+   "category": "cafe",
+   "description": "Daytime coffee shop and lunch spot with Wi-Fi that becomes a 21+ bar and live-music venue at night, with hidden nooks for work and ample outlets during the day.",
+   "website": "http://www.cafemustache.com",
+   "hours": "9AM–6PM coffeeshop (kitchen closes 4PM); 6PM–last call bar",
+   "sourceUrl": "http://www.cafemustache.com",
+   "amenities": {
+    "wifi": true,
+    "outlets": true,
+    "quiet": false
+   }
+  },
+  {
+   "name": "New Wave Coffee",
+   "neighborhood": "Logan Square",
+   "address": "2557 N. Milwaukee Ave., Chicago, IL 60647",
+   "category": "cafe",
+   "description": "Indie, artsy neighborhood cafe that locals call Logan Square's living room, with free wifi and plenty of seating for remote work; the findings do not confirm outlet availability.",
+   "website": "",
+   "hours": "Mon–Fri 7:00AM–3:00PM; Sat–Sun 7:00AM–4:00PM",
+   "sourceUrl": "https://www.mapquest.com/us/illinois/new-wave-coffee-261878044",
+   "amenities": {
+    "wifi": true,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Mate & Company",
+   "neighborhood": "Logan Square",
+   "address": "2779 N. Milwaukee Ave., Chicago, IL 60647 (a second source lists 2778 N. Milwaukee Ave.)",
+   "category": "cafe",
+   "description": "Argentine mate-and-coffee cafe on the Milwaukee Avenue strip that keeps some of the latest cafe hours in the neighborhood; the findings do not specify wifi or outlets.",
+   "website": "https://www.mateandcoffee.com/our-story",
+   "hours": "Mon–Thu 8:00AM–7:00PM; Fri 8:00AM–8:00PM; Sat 9:00AM–8:00PM; Sun 9:00AM–7:00PM",
+   "sourceUrl": "https://www.mateandcoffee.com/our-story",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Logan Inn",
+   "neighborhood": "Logan Square",
+   "address": "2001 N. California Ave., Chicago, IL",
+   "category": "cafe",
+   "description": "Cafe in the morning and afternoon that switches to bar service with classic cocktails later in the day, on the ground floor of the rehabilitated Logan Square SRO hotel; wifi and outlets are not specified in the findings.",
+   "website": "",
+   "hours": "",
+   "sourceUrl": "https://millierosenbloom.com/blog/logan-squares-newest-coffee-shops-opened-south-of-the-square-this-year",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Bucket O' Blood Books and Records",
+   "neighborhood": "Logan Square",
+   "address": "2307 N. Milwaukee Ave., Chicago, IL 60647",
+   "category": "bookstore",
+   "description": "Used book and record store at California Avenue that also hosts in-store acoustic performances; findings conflict on hours (one listing says Tue–Sun 11AM–8PM, a newer listing gives Mon–Tue 12–8, Wed closed, Thu–Fri 10–8, Sat 10–6, Sun closed).",
+   "website": "",
+   "hours": "Conflicting listings: Mon 12–8PM, Tue 12–8PM, Wed closed, Thu 10AM–8PM, Fri 10AM–8PM, Sat 10AM–6PM, Sun closed",
+   "sourceUrl": "https://www.recordshops.net/record-store/bucket-o-blood-books-and-records-chicago-il",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "The Wormhole Coffee",
+   "neighborhood": "Wicker Park",
+   "address": "1462 N. Milwaukee Ave., Chicago, IL 60622",
+   "category": "cafe",
+   "description": "Retro 80s-themed Wicker Park institution with a DeLorean inside, communal tables and a laptop-friendly reputation, with free wifi (code) and outlets.",
+   "website": "https://www.thewormhole.us",
+   "hours": "Open 7AM–9PM daily",
+   "sourceUrl": "https://studynearby.com/best-places-to-study-in-chicago",
+   "amenities": {
+    "wifi": true,
+    "outlets": true,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Myopic Books",
+   "neighborhood": "Wicker Park",
+   "address": "1564 N. Milwaukee Ave., Chicago, IL",
+   "category": "bookstore",
+   "description": "Long-running used bookstore on Milwaukee Avenue that is open 12–8 each day; the findings do not specify wifi, outlets or seating.",
+   "website": "http://www.myopicbookstore.com",
+   "hours": "12PM–8PM each day",
+   "sourceUrl": "http://www.myopicbookstore.com/book-buying",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Quimby's",
+   "neighborhood": "Wicker Park",
+   "address": "1854 W. North Ave., Chicago, IL 60622",
+   "category": "bookstore",
+   "description": "Independent bookstore at North Avenue and Wolcott Street known for zines and independent publishing; the findings do not specify wifi, outlets or seating.",
+   "website": "http://www.quimbys.com",
+   "hours": "Thu–Mon 12PM–6PM; closed Tue and Wed",
+   "sourceUrl": "http://www.quimbys.com/directions",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Colectivo Coffee (Wicker Park)",
+   "neighborhood": "Wicker Park",
+   "address": "1211 N. Damen Ave., Chicago, IL",
+   "category": "cafe",
+   "description": "Very large (100+ seat) cafe on Damen with password-protected wifi and outlets at roughly 40% of indoor seats, though wifi is switched off 10AM–2PM on Saturdays and restarts hourly.",
+   "website": "",
+   "hours": "Daily 6:30AM–9PM",
+   "sourceUrl": "https://lattesandrunways.com/colectivo-coffee-wicker-park-review",
+   "amenities": {
+    "wifi": true,
+    "outlets": true,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Bucktown-Wicker Park Branch, Chicago Public Library",
+   "neighborhood": "Wicker Park",
+   "address": "1701 N. Milwaukee Ave., Chicago, IL 60647",
+   "category": "library",
+   "description": "Public library branch with WiFi, computers, a scanner, a meeting room and a parking lot, plus homework help and Spanish-language materials.",
+   "website": "https://www.chipublib.org/locations/15",
+   "hours": "Mon 12–8PM; Tue 10AM–6PM; Wed 12–8PM; Thu 10AM–6PM; Fri 9AM–5PM; Sat 9AM–5PM; Sun 1–5PM",
+   "sourceUrl": "https://www.chipublib.org/locations/15",
+   "amenities": {
+    "wifi": true,
+    "outlets": false,
+    "quiet": true
+   }
+  },
+  {
+   "name": "Logan Square Branch, Chicago Public Library",
+   "neighborhood": "Logan Square",
+   "address": "3030 W. Fullerton Ave., Chicago, IL 60647",
+   "category": "library",
+   "description": "Neighborhood library branch with free Wi-Fi, good for groups and parking, serving as a free daytime study and reading space.",
+   "website": "https://www.chipublib.org/locations/46",
+   "hours": "Sun 1–5PM; Mon 10AM–6PM; Tue 12–8PM; Wed 10AM–6PM; Thu 12–8PM; Fri–Sat 9AM–5PM",
+   "sourceUrl": "https://maps.apple.com/place?place-id=I20B89B0012CF37E5",
+   "amenities": {
+    "wifi": true,
+    "outlets": false,
+    "quiet": true
+   }
+  },
+  {
+   "name": "Lozano Branch, Chicago Public Library",
+   "neighborhood": "Pilsen",
+   "address": "1805 S. Loomis St., Chicago, IL 60608",
+   "category": "library",
+   "description": "Pilsen's public library branch with WiFi, computers, a scanner, a meeting room, a seed library and a YOUmedia teen space, near the 18th Street corridor and CTA Pink Line.",
+   "website": "https://www.chipublib.org/locations/47",
+   "hours": "Mon 10AM–6PM; Tue 12–8PM; Wed 10AM–6PM; Thu 12–8PM; Fri 9AM–5PM; Sat 9AM–5PM; Sun 1–5PM",
+   "sourceUrl": "https://www.chipublib.org/locations/47",
+   "amenities": {
+    "wifi": true,
+    "outlets": false,
+    "quiet": true
+   }
+  },
+  {
+   "name": "La Malinche Coffee & Tea House",
+   "neighborhood": "Pilsen",
+   "address": "2110 S. Halsted St., Chicago, IL 60608",
+   "category": "cafe",
+   "description": "Relaxed Pilsen cafe with wifi, plenty of outlets and even a printer, listed as quiet and cozy, that stays open until 5PM (4PM Sunday) for laptop sessions or small group work.",
+   "website": "",
+   "hours": "Mon–Fri 7:00AM–5:00PM; Sat 8:00AM–5:00PM; Sun 8:00AM–4:00PM",
+   "sourceUrl": "https://www.theinfatuation.com/chicago/reviews/la-malinche-coffee",
+   "amenities": {
+    "wifi": true,
+    "outlets": true,
+    "quiet": true
+   }
+  },
+  {
+   "name": "Cafe Jumping Bean",
+   "neighborhood": "Pilsen",
+   "address": "1439 W. 18th St., Chicago, IL 60608",
+   "category": "cafe",
+   "description": "Long-standing 18th Street cafe with working public wifi where regulars cluster with laptops open and nobody rushes them out; outlets are not specified in the findings.",
+   "website": "https://cafejumpingbean.twupro.com",
+   "hours": "6:00AM–7:00PM",
+   "sourceUrl": "https://nears.me/highly-rated-cafe-jumping-bean-chicago-il",
+   "amenities": {
+    "wifi": true,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Cafe Jon & Galleria",
+   "neighborhood": "Pilsen",
+   "address": "2002 W. 18th St., Chicago, IL 60608",
+   "category": "cafe",
+   "description": "Cafe and art gallery opened in September 2026 in a converted 18th Street auto shop by two friends on Pilsen's independent cafe corridor; wifi and outlets are not specified in the findings.",
+   "website": "",
+   "hours": "Tue–Sun 8:00AM–6:00PM; closed Monday",
+   "sourceUrl": "https://blockclubchicago.org/2026/11/02/pilsen-friends-transform-18th-street-auto-shop-into-cafe-and-art-gallery",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Pilsen Community Books",
+   "neighborhood": "Pilsen",
+   "address": "1531 W. 18th St., Chicago, IL 60608",
+   "category": "bookstore",
+   "description": "Chicago's first employee-owned independent bookstore (as of 2020), with wall-to-wall shelves, three subscription book programs, reading clubs, book talks and a children's section; it also hosts author readings and community events.",
+   "website": "https://www.pilsencommunitybooks.com",
+   "hours": "Mon–Fri 11AM–7PM; Sat 11AM–6PM; Sun 11AM–5PM",
+   "sourceUrl": "https://www.timeout.com/chicago/shopping/best-bookstores-in-chicago",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "Pilsen Arts & Community House",
+   "neighborhood": "Pilsen",
+   "address": "1637 W. 18th St., Chicago, IL 60608",
+   "category": "community space",
+   "description": "Volunteer-run arts and community house with free WiFi, a printer and food-friendly rules that reserves Mondays 10am–5pm for quiet coworking, plus evening art nights.",
+   "website": "https://www.pilsenartscommunityhouse.org/contact",
+   "hours": "Mon 10AM–5PM (CoWorking Day); Tue 4PM–9PM (Art Nights); Wed–Sun 12PM–6PM",
+   "sourceUrl": "https://www.pilsenartscommunityhouse.org/pos-map",
+   "amenities": {
+    "wifi": true,
+    "outlets": false,
+    "quiet": true
+   }
+  },
+  {
+   "name": "Kristoffer's Cafe and Bakery",
+   "neighborhood": "Pilsen",
+   "address": "1733 S. Halsted St., Chicago, IL 60608",
+   "category": "cafe",
+   "description": "Family-owned Pilsen cafe and bakery with coffee, sandwiches and tres leches cake; the findings do not specify wifi, outlets or seating for work.",
+   "website": "https://kristofferscafeandbakery.com",
+   "hours": "Mon closed; Tue–Fri 7:30AM–5:00PM; Sat 8:00AM–4:00PM; Sun 8:00AM–1:00PM",
+   "sourceUrl": "https://kristofferscafeandbakery.com",
+   "amenities": {
+    "wifi": false,
+    "outlets": false,
+    "quiet": false
+   }
+  },
+  {
+   "name": "The Long Hall",
+   "neighborhood": "Logan Square",
+   "address": "2337 N. Milwaukee Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://giggster.com/listing/chic-and-modern-venue-in-chicago",
+   "venue": {
+    "spaceType": "Event hall / whole-venue rental",
+    "capacity": 50,
+    "amenities": [
+     "Bring your own food and alcohol or hire any caterer",
+     "Two bathrooms",
+     "Full refund up to 60 days out"
+    ],
+    "priceNote": "From $288/hr on Giggster; Tagvenue lists a whole-venue session from $69 per person"
+   }
+  },
+  {
+   "name": "Pilot Project Brewing – Logan Square (Taproom + Patio)",
+   "neighborhood": "Logan Square",
+   "address": "2140 N Milwaukee Ave, Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/district/chicago/logan-square",
+   "venue": {
+    "spaceType": "Brewery taproom, restaurant and patio",
+    "capacity": 190,
+    "amenities": [
+     "Private events via request form",
+     "Taproom and patio",
+     "In-house kitchen and bar",
+     "Street parking"
+    ],
+    "priceNote": "From $175 hire fee per hour (Taproom + Patio listing)"
+   }
+  },
+  {
+   "name": "Green Relish",
+   "neighborhood": "Logan Square",
+   "address": "2902 W. Armitage Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.greenrelish.com/event-space-chicago",
+   "venue": {
+    "spaceType": "Production studio and event space",
+    "capacity": 99,
+    "amenities": [
+     "Column-free bow-truss stage (about 5,200 sq ft full studio)",
+     "Prep kitchen",
+     "Client rooms",
+     "Flexible layouts for workshops and offsites"
+    ],
+    "priceNote": "From $250 hire fee per hour (Full Studio)"
+   }
+  },
+  {
+   "name": "Oliva Gallery",
+   "neighborhood": "Logan Square",
+   "address": "3816 W. Armitage Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/venues/chicago/67240/oliva-gallery",
+   "venue": {
+    "spaceType": "Contemporary art gallery",
+    "capacity": 60,
+    "amenities": [
+     "Blank-canvas gallery walls for installations",
+     "Woman-owned fine art gallery",
+     "No in-house catering"
+    ],
+    "priceNote": "From $45 per person per session (Tagvenue); cancellation tiers refund fully 60+ days out"
+   }
+  },
+  {
+   "name": "El Nandu Restaurant",
+   "neighborhood": "Logan Square",
+   "address": "2731 W. Fullerton Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/venues/chicago/41787/el-nandu-restaurant",
+   "venue": {
+    "spaceType": "Restaurant and bar",
+    "capacity": 100,
+    "amenities": [
+     "In-house bar",
+     "Wi-Fi",
+     "Air conditioning",
+     "Step-free access and accessible toilets",
+     "In-house catering",
+     "Front patio",
+     "Free and paid off-site parking"
+    ],
+    "priceNote": "From $100 hire fee per hour"
+   }
+  },
+  {
+   "name": "Popup Chicago",
+   "neighborhood": "Logan Square",
+   "address": "2068 N. Western Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.popupchicago.com/about",
+   "venue": {
+    "spaceType": "Gallery-style pop-up and photo studio",
+    "capacity": 35,
+    "amenities": [
+     "Flexible white-wall exhibition layout",
+     "Hardwood floors",
+     "Studio rental for photo and video shoots"
+    ],
+    "priceNote": "From $30 per person per session"
+   }
+  },
+  {
+   "name": "Sazon Cubano 2.0 (Back Door Area)",
+   "neighborhood": "Logan Square",
+   "address": "2252 N. Western Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/venues/chicago/43082/sazon-cubano-2-0",
+   "venue": {
+    "spaceType": "Restaurant private area",
+    "capacity": 40,
+    "amenities": [
+     "Intimate back-room setting for small gatherings and dinners"
+    ],
+    "priceNote": "From $150 hire fee per hour"
+   }
+  },
+  {
+   "name": "Logan Vegan",
+   "neighborhood": "Logan Square",
+   "address": "2535 N. Kedzie Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/district/chicago/logan-square",
+   "venue": {
+    "spaceType": "Cafe / vegan restaurant",
+    "capacity": 50,
+    "amenities": [
+     "Large street-facing windows and natural light",
+     "Full coffee menu",
+     "Outdoor seating"
+    ],
+    "priceNote": "From $55 per person per session"
+   }
+  },
+  {
+   "name": "El Cid (Indoor Area)",
+   "neighborhood": "Logan Square",
+   "address": "2645 N. Kedzie Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/district/chicago/logan-square",
+   "venue": {
+    "spaceType": "Mexican restaurant",
+    "capacity": 70,
+    "amenities": [
+     "In-house catering",
+     "Kitchen able to accommodate gluten-free",
+     "Outdoor garden area"
+    ],
+    "priceNote": "From $150 hire fee per hour"
+   }
+  },
+  {
+   "name": "STUDIO 2553",
+   "neighborhood": "Logan Square",
+   "address": "2553 W. Armitage Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://studio2553.com",
+   "venue": {
+    "spaceType": "Production stage / industrial loft studio",
+    "capacity": 15,
+    "amenities": [
+     "1,225 sq ft loft stage",
+     "High-speed Wi-Fi",
+     "Client seating area",
+     "Private talent prep space",
+     "Climate control"
+    ],
+    "priceNote": "Pricing is request-only; the research found no published rate"
+   }
+  },
+  {
+   "name": "The Lincoln Lodge",
+   "neighborhood": "Logan Square",
+   "address": "2040 N. Milwaukee Ave., Chicago, IL",
+   "category": "venue",
+   "sourceUrl": "https://www.thelincolnlodge.com/venue",
+   "venue": {
+    "spaceType": "Nonprofit comedy and performance theater",
+    "capacity": 48,
+    "amenities": [
+     "Blue Theatre seats 45",
+     "6-inch elevated stage",
+     "Professional stage lighting",
+     "PA system",
+     "55-inch smart TV",
+     "Adjoining conference room available to rent"
+    ],
+    "priceNote": "Tagvenue lists the second theater area from $2,100 hire fee per hour"
+   }
+  },
+  {
+   "name": "Diamond Garden Banquet Hall",
+   "neighborhood": "Logan Square",
+   "address": "3705 W. Fullerton Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/venues/chicago/63138/diamond-garden-banquet-hall",
+   "venue": {
+    "spaceType": "Banquet hall",
+    "capacity": 268,
+    "amenities": [
+     "Wi-Fi",
+     "Flatscreen TV",
+     "PA system and speakers",
+     "Dance floor",
+     "In-house catering (Mexican cuisine); external catering allowed",
+     "Parking",
+     "BYO alcohol"
+    ],
+    "priceNote": "From $69 per person (Saturdays from $77 per person)"
+   }
+  },
+  {
+   "name": "Hairpin Arts Center",
+   "neighborhood": "Logan Square",
+   "address": "2810 N. Milwaukee Ave., 2nd Floor, Chicago, IL 60618",
+   "category": "venue",
+   "sourceUrl": "https://www.hairpinartscenter.org/calendar/a-merry-little-misfit-market",
+   "venue": {
+    "spaceType": "Volunteer-led nonprofit arts center",
+    "capacity": 0,
+    "amenities": [
+     "Nonprofit art exhibitions and community programs",
+     "Family-friendly community events"
+    ],
+    "priceNote": "The research did not find published rental rates or a stated capacity"
+   }
+  },
+  {
+   "name": "Subterranean",
+   "neighborhood": "Wicker Park",
+   "address": "2011 W. North Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://crowdmate.app/venues/chicago/subterranean",
+   "venue": {
+    "spaceType": "Music venue and club",
+    "capacity": 375,
+    "amenities": [
+     "Original Tiffany-glass-and-brass chandelier",
+     "Vintage woodwork and wrap-around balcony",
+     "Downstairs room (about 100 capacity)"
+    ],
+    "priceNote": "The research did not find published rental pricing"
+   }
+  },
+  {
+   "name": "Chop Shop",
+   "neighborhood": "Wicker Park",
+   "address": "2033 W. North Ave., Chicago, IL 60647",
+   "category": "venue",
+   "sourceUrl": "https://www.cvent.com/venues/chicago/restaurant/the-chop-shop/venue-d254818d-7a47-46ff-a24a-607452c57577",
+   "venue": {
+    "spaceType": "Restaurant and event venue",
+    "capacity": 500,
+    "amenities": [
+     "6,000 sq ft total meeting space",
+     "200 seated / 500 standing",
+     "Independently owned restaurant with executive chef Joshua Marrelli"
+    ],
+    "priceNote": "Pricing is quote-based via the venue's request form"
+   }
+  },
+  {
+   "name": "Emporium Arcade Bar – Wicker Park",
+   "neighborhood": "Wicker Park",
+   "address": "1366 N. Milwaukee Ave., Chicago, IL 60622",
+   "category": "venue",
+   "sourceUrl": "https://www.emporiumarcadebar.com/wp-content/uploads/2024/10/Brochure-EBA-Wicker-Park-Final-031024.pdf",
+   "venue": {
+    "spaceType": "Arcade bar / private events venue",
+    "capacity": 400,
+    "amenities": [
+     "Full AV system with 20' HD screen",
+     "Full-sized stage and pro sound",
+     "Semi-private room for up to 200",
+     "Complete buyout available",
+     "2' pool tables, skeeball, pinball, photo booth",
+     "BYOF (food) allowed",
+     "Outside catering available",
+     "DJ sourcing and AV/lighting add-ons"
+    ],
+    "priceNote": "Hourly and all-inclusive photobooth/DJ packages quoted by the venue"
+   }
+  },
+  {
+   "name": "The Hideout Inn",
+   "neighborhood": "Wicker Park",
+   "address": "1354 W. Wabansia Ave., Chicago, IL",
+   "category": "venue",
+   "sourceUrl": "https://en.wikipedia.org/wiki/The_Hideout_Inn",
+   "venue": {
+    "spaceType": "Bar and music venue (historic balloon-frame house)",
+    "capacity": 100,
+    "amenities": [
+     "General admission seating",
+     "Street parking",
+     "Neighborhood bar and music venue since 1933"
+    ],
+    "priceNote": "The research did not find published rental pricing"
+   }
+  },
+  {
+   "name": "Thalia Hall",
+   "neighborhood": "Pilsen",
+   "address": "1807 S. Allport St., Chicago, IL 60608",
+   "category": "venue",
+   "sourceUrl": "https://www.thaliahallchicago.com/blog/private-events-thalia-hall",
+   "venue": {
+    "spaceType": "Landmarked historic hall and music venue",
+    "capacity": 800,
+    "amenities": [
+     "Spaces for 14–500 guests across the building",
+     "Dusek's Board & Beer tavern",
+     "Punch House and Tack Room bars",
+     "Full-building buyout for weddings"
+    ],
+    "priceNote": "$1,750 to $2,750 for 50 guests (Eventective); inquiries via events@thaliahallchicago.com"
+   }
+  },
+  {
+   "name": "NYCH Art Gallery",
+   "neighborhood": "Pilsen",
+   "address": "2025 S. Laflin St., Chicago, IL 60608",
+   "category": "venue",
+   "sourceUrl": "https://www.tagvenue.com/us/rooms/chicago/86364/nych-art-gallery/entire-gallery",
+   "venue": {
+    "spaceType": "Art gallery / loft event space",
+    "capacity": 125,
+    "amenities": [
+     "1,600 sq ft open loft",
+     "20-foot ceilings and large windows",
+     "Prep kitchen",
+     "Sonos surround sound",
+     "Air conditioning",
+     "Storage space",
+     "External catering allowed",
+     "Street parking"
+    ],
+    "priceNote": "$275 hire fee per hour (6:00am–12:00am)"
+   }
+  },
+  {
+   "name": "Simone's Bar",
+   "neighborhood": "Pilsen",
+   "address": "960 W. 18th St., Chicago, IL 60608",
+   "category": "venue",
+   "sourceUrl": "https://www.instagram.com/simones_bar?hl=en",
+   "venue": {
+    "spaceType": "Bar and event space",
+    "capacity": 250,
+    "amenities": [
+     "The Lab private bar for 75 guests with DJ input",
+     "250+ total capacity",
+     "Diverse event calendar and craft drinks"
+    ],
+    "priceNote": "$200 per event for The Lab (Eventective); bookings by email to Nathan@simonesbar.com"
+   }
+  }
+ ],
+ "promotions": [
+  {
+   "businessName": "The Crab Pad",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$1 happy hour wings and tacos",
+   "details": "Happy hour Mon-Fri 5:00-6:30 PM and Sat-Sun 3:00-5:00 PM with wings and tacos starting at $1; BYOB friendly.",
+   "kind": "happy_hour",
+   "days": "Mon-Sun",
+   "start": "17:00",
+   "end": "18:30",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Noodlebird",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "Dine-in happy hour with $7 Marz brew",
+   "details": "Happy hour (dine-in only) Wed-Fri 4-6 PM and Sat-Sun 2-4 PM with $7 Marz brew, $5 bar nuts and marinated olives, and a Chicago Handshake special.",
+   "kind": "happy_hour",
+   "days": "Wed-Fri, Sat-Sun",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Red Star Liquors / The Walk-In",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "Weekday happy hour at The Walk-In",
+   "details": "$7 house mixed drinks, $8 select cocktails, $3 Jim Beam black shots and $2 off all drafts at The Walk-In, connected to Red Star Liquor.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "16:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "FARE",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$1.50 oysters and $4-$7.50 cocktails",
+   "details": "Cocktails $4-$7.50, bar bites $3-$8, $1.50 oysters and $1.50 off all draught beers during happy hour.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Daisies",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$5 drafts and $7 cocktails",
+   "details": "Happy hour Tue-Sat 3-5 PM with $5 draft beers and cans, $7 cocktails and snacks such as gnocco fritto and fritto misto.",
+   "kind": "happy_hour",
+   "days": "Tue-Sat",
+   "start": "15:00",
+   "end": "17:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Gretel",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$2 oysters with a drink",
+   "details": "$2 oysters with one alcoholic drink purchase Mon-Thu 4-6 PM; half dozen $12, full dozen $24.",
+   "kind": "happy_hour",
+   "days": "Mon-Thu",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Kie-Gol-Lanee",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$7 sangria and $8 margaritas",
+   "details": "Happy hour Mon, Wed and Thu 3:30-5:30 PM with $7 sangria, $8 margarita, wine and $4-$10 snacks.",
+   "kind": "happy_hour",
+   "days": "Mon, Wed, Thu",
+   "start": "15:30",
+   "end": "17:30",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Cafe Con Leche D' Noche",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$7 margaritas and $4 rotating drafts",
+   "details": "Happy hour Mon-Fri 3-6 PM with $7 glass / $35 pitcher margaritas (+$2 for flavor), $7 palomas, $4 rotating drafts and $7 food items.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "15:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Billy Sunday",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$10 cocktails Sunday-Thursday",
+   "details": "Happy hour Sun-Thu 5-7 PM with $10 cocktails (Old Fashioned, Daiquiri, Red Currant Spritz), $7 beers and snacks like French onion dip ($6); another listing quotes $14 cocktails daily 5-7 PM.",
+   "kind": "happy_hour",
+   "days": "Sun-Thu",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Union",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "Half-priced pints and $10 house cocktails",
+   "details": "Happy hour every day 5-6 PM with half-priced pints and $10 house classic cocktails.",
+   "kind": "happy_hour",
+   "days": "Daily",
+   "start": "17:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Paulie Gee's Logan Square",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$10 Margherita pizzas weekend happy hour",
+   "details": "Sat-Sun 11 AM-3 PM happy hour with $10 Margherita pizzas, $5 mocktails and drafts, $6 house wines, $7 classic cocktails and $6-$7 Detroit slices; Tue-Wed happy hour runs 5-7 PM.",
+   "kind": "happy_hour",
+   "days": "Sat-Sun",
+   "start": "11:00",
+   "end": "15:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/logan-square/happy-hour"
+  },
+  {
+   "businessName": "The Whale Chicago",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$8 cocktails, $1.50 oysters",
+   "details": "Happy hour Mon-Fri 5-7 PM with $1.50 oysters, $8 lobster tacos, $8 snacks, a $15 burger and fries, and $8 drinks including the Whale G&T and Old Fashioned.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Bar Parisette",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$2 east coast oysters and $6 snacks",
+   "details": "Happy hour Wed-Sun 5:00-6:30 PM and all night long on Mondays, with $2 east coast oysters, $6 marinated olives, $6 fried almonds and a $20 cheese plate.",
+   "kind": "happy_hour",
+   "days": "Wed-Sun",
+   "start": "17:00",
+   "end": "18:30",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Cafe Mustache",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "Weekday happy hour snacks",
+   "details": "Weekdays 4-6 PM with a $3 giardiniera pickled egg, $6 soft pretzel and $8 hummus plate.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/logan-square/happy-hour"
+  },
+  {
+   "businessName": "Table, Donkey & Stick",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$11 burger at the bar",
+   "details": "Happy hour daily except Monday, 5:00-7:00 PM at the bar, with discounted cheese and charcuterie boards, rotating beer and cocktails and an $11 burger (regularly $17).",
+   "kind": "happy_hour",
+   "days": "Tue-Sun",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/logan-square/happy-hour"
+  },
+  {
+   "businessName": "Lonesome Rose",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$8 house margaritas and $2 PBR",
+   "details": "Happy hour Mon-Fri 4-6 PM with $8 house margaritas and $2 Pabst Blue Ribbon.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/logan-square/happy-hour"
+  },
+  {
+   "businessName": "Federales Logan Square",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "Week-long happy hour with $4 drafts and $9 margaritas",
+   "details": "Happy hour Mon-Wed 4-7 PM, Thu 4-6 PM, Fri 3-5 PM and Sat 11 AM-1 PM with $4 draft beers, $9 margaritas, $20 beer buckets and food specials like nachos, queso and guacamole (dine-in only).",
+   "kind": "happy_hour",
+   "days": "Mon-Wed, Thu, Fri, Sat",
+   "start": "16:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.federaleslogan.com/deals-and-specials"
+  },
+  {
+   "businessName": "Federales Logan Square",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$5 craft cans on Fridays and Saturdays plus BOGO specials",
+   "details": "Every Friday and Saturday the bar rolls back prices to $5 craft beer cans and hard seltzers, with buy-one-get-one starters (mention the offer) and BOGO brunch menu items.",
+   "kind": "deal",
+   "days": "Fri-Sat",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.federaleslogan.com/deals-and-specials"
+  },
+  {
+   "businessName": "Middle Brow",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$5 beer and half-price Neapolitan pies",
+   "details": "Happy hour Wed-Fri 4-6 PM and Sat-Sun 3-4 PM with $5 beer, $6 wine and half-price sausage and olive or mushroom Neapolitan pie.",
+   "kind": "happy_hour",
+   "days": "Wed-Fri, Sat-Sun",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/logan-square/happy-hour"
+  },
+  {
+   "businessName": "Logan Hardware Arcade",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$2 off drafts and premium nonalcoholic drinks",
+   "details": "Happy hour Monday-Friday 6-8 PM with $2 off select drafts and $2 off all premium nonalcoholic beers and craft sodas.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "18:00",
+   "end": "20:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Bixi Brewery",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$2 oysters and $6 house drafts",
+   "details": "Happy hour 3-5 PM every Sunday-Friday with $2 oysters, $6 house drafts, $10 signature and house cocktails.",
+   "kind": "happy_hour",
+   "days": "Sun-Fri",
+   "start": "15:00",
+   "end": "17:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/logan-square"
+  },
+  {
+   "businessName": "Scofflaw",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "$8 happy hour cocktails",
+   "details": "Happy hour cocktails are $8 on Friday evenings (Sippy Scout shows the window as 5:00-7:00 PM with additional days listed).",
+   "kind": "happy_hour",
+   "days": "Fri",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.sippyscout.com/happy-hour/logan-square"
+  },
+  {
+   "businessName": "Longman & Eagle",
+   "neighborhood": "Logan Square",
+   "address": "",
+   "title": "Half-priced whiskey shots",
+   "details": "Monday happy hour at the whiskey bar and Michelin Bib Gourmand restaurant with half-priced whiskey shots (Sippy Scout lists a 3:00-5:00 PM Monday window).",
+   "kind": "happy_hour",
+   "days": "Mon",
+   "start": "15:00",
+   "end": "17:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.sippyscout.com/happy-hour/logan-square"
+  },
+  {
+   "businessName": "Big Star",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "Half-off nachos and $12 margaritas",
+   "details": "Happy hour Mon-Thu 4-6 PM with 1/2 off nachos, $12 classic margarita, $8 ranch water, $4 Pacifico and a $3 shot of the day.",
+   "kind": "happy_hour",
+   "days": "Mon-Thu",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Paradise Park",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$10 espresso martinis and $9 spritzes",
+   "details": "Happy hour Mon-Fri 3-6 PM with $10 espresso martinis, $9 spritzes, $7 glass of the day, $5 select beers, $8 hummus and $12 charcuterie boards.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "15:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Paradise Park",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$35 bottomless mimosas or $40 Bloody Mary bar",
+   "details": "Bottomless mimosas ($35) or Bloody Mary bar ($40) Friday-Sunday 10:00 AM-1:30 PM with a two-hour limit.",
+   "kind": "deal",
+   "days": "Fri-Sun",
+   "start": "10:00",
+   "end": "13:30",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/wicker-park"
+  },
+  {
+   "businessName": "Ina Mae Tavern & Packaged Goods",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "NOLA classics and $8 punch",
+   "details": "Happy hour Tue-Sun 4-6 PM with $8 Ina Mae punch, $10 wine, $10 NOLA classics, $10 frozens and a $12 beer and shot.",
+   "kind": "happy_hour",
+   "days": "Tue-Sun",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "THE BIG MINI",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$5 drafts and $8 rounds of mini golf",
+   "details": "Happy hour Mon-Fri until 5 PM with $5 select draft beers, $9 house cocktails, $5 well drinks, $4 happy hazard shots, $6 draft wine pours and $8 for 9 holes of golf ($11 unlimited).",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "",
+   "end": "17:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Fatpour Tap Works - Wicker Park",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "Half-off pizzas and $11 old fashioneds",
+   "details": "Happy hour Mon-Fri 5-7 PM (cash price) with $6 glasses of wine, 50% off pizzas, $10 domestic pitchers, and $11 espresso martinis and old fashioneds.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Barbaro",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$10 classic margaritas and $8 beer-and-shot",
+   "details": "Happy hour Tue-Fri 3-6 PM with $10 classic margaritas (mezcal +$1), $7 wine and an $8 beer and shot combo; one listing says Monday-Friday instead of Tue-Fri.",
+   "kind": "happy_hour",
+   "days": "Tue-Fri",
+   "start": "15:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Handlebar Chicago",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$3 Malort and $3 Old Style tallboys",
+   "details": "Happy hour Monday-Thursday 3:00-6:00 PM with $3 Malort shots, $3 Old Style tallboys and $3 chips and queso.",
+   "kind": "happy_hour",
+   "days": "Mon-Thu",
+   "start": "15:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Nick's Beer Garden",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$4 drafts, $4 wine and $4 well drinks",
+   "details": "Happy hour Tue-Fri 4-6 PM with $4 Noble Vine wine, $4 16oz drafts, $4 well drinks, $6 appetizers and $3 12-inch one-topping thin crust pizza on Fridays.",
+   "kind": "happy_hour",
+   "days": "Tue-Fri",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Bangers & Lace",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$4 shots and $6 drafts until 6 PM",
+   "details": "Happy hour Monday-Friday until 6 PM with $4 bourbon or blanco tequila shots, $4 Miller High Life, $6 16oz drafts, $9 wine by the glass and $9 cocktails.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Standard Bar & Grill",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$5 drafts and $3 adobo tacos on Tuesdays",
+   "details": "Happy hour Mon-Fri 5-7 PM with $7 food specials, $5 drafts, $5 shots and $7 house cocktails; Tuesdays add $3 adobo tacos (minimum 3) and $8 margaritas.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Pierogi Kitchen",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$6 sausage samplers and $6 draft beers",
+   "details": "Happy hour Monday-Friday 4-6 PM with $6 samplers of Chef Art Wnorowski's fresh sausages and brats, $2 off all appetizers, $4 truffle fries, $6 draft beers and $6 margaritas.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "16:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Dove's Luncheonette",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$10 Oklahoma onion burger",
+   "details": "Happy hour Thursday-Saturday 3-6 PM with a $10 Oklahoma onion burger and a $7 dirty horchata latte.",
+   "kind": "happy_hour",
+   "days": "Thu-Sat",
+   "start": "15:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Blue Line",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$8 specialty martinis",
+   "details": "Happy hour Wed-Fri 4-7 PM with $8 specialty martinis (Wed & Fri) and $7 Moscow mules (Thu).",
+   "kind": "happy_hour",
+   "days": "Wed-Fri",
+   "start": "16:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Lilac Tiger",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$5 shots, $10 spicy margs and $10 wine",
+   "details": "Happy hour Tuesday-Saturday 5:00-6:00 PM and Sunday 5:00-10:00 PM with $5 shots, $10 wine, $10 spicy margs, $10 Tiger old fashioned and $5-$12 food.",
+   "kind": "happy_hour",
+   "days": "Tue-Sat, Sun",
+   "start": "17:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Clever Coyote at The Robey",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$9 menu items during daily happy hour",
+   "details": "Daily happy hour at Cafe Robey's Clever Coyote 5-7 PM with all menu items at $9 (excluding The Fishbowl).",
+   "kind": "happy_hour",
+   "days": "Daily",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Rainbow Cone",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$5 happy hour treats before 3 PM",
+   "details": "Monday-Friday until 3 PM, a small Rainbow Cone, two scoops, small sliced creation or regular shake is $5.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "",
+   "end": "15:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Valedor",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$12 specialty cocktails and $8 tapas",
+   "details": "Daily Cantina Hour/happy hour Tuesday-Sunday 5-7 PM with $12 specialty cocktails and $8 tapas.",
+   "kind": "happy_hour",
+   "days": "Tue-Sun",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/neighborhoods/wicker-park"
+  },
+  {
+   "businessName": "The Den Theatre",
+   "neighborhood": "Wicker Park",
+   "address": "",
+   "title": "$12 cocktails and discounted dishes",
+   "details": "Happy hour Tuesday-Friday 5:00-6:30 PM and Saturday 3:00-4:30 PM with discounted dishes, $12 cocktails (Aperol spritz, Eastside, Paloma) and $10-$14 boilermakers.",
+   "kind": "happy_hour",
+   "days": "Tue-Fri, Sat",
+   "start": "17:00",
+   "end": "18:30",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/wicker-park"
+  },
+  {
+   "businessName": "Taqueria Los Comales",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "$6 El Trio and $7 steak nachos",
+   "details": "Happy hour Monday-Friday 3-6 PM with $6 El Trio, $8 flauta botana, $7 chori-queso and $7 steak nachos.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "15:00",
+   "end": "18:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Penelope's Vegan Taqueria #3",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "$2 chips and salsa, $3.50 tacos",
+   "details": "Happy hour Tue-Fri 5-7 PM with chips and salsa for $2, tacos at $3.50 each, torta or nachos for $10 and drink specials.",
+   "kind": "happy_hour",
+   "days": "Tue-Fri",
+   "start": "17:00",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Simone's Bar",
+   "neighborhood": "Pilsen",
+   "address": "960 W 18th St, Chicago, IL 60608",
+   "title": "Tuesday: $1 off craft cans, $2 off nachos",
+   "details": "Tuesday happy hour with $1 off craft cans and $2 off nachos.",
+   "kind": "happy_hour",
+   "days": "Tue",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Simone's Bar",
+   "neighborhood": "Pilsen",
+   "address": "960 W 18th St, Chicago, IL 60608",
+   "title": "Thursday: $4 well drinks, $2 off quesadillas",
+   "details": "Thursday happy hour with $4 well drinks and $2 off quesadillas.",
+   "kind": "happy_hour",
+   "days": "Thu",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "La Luna",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "$10 cocktails, $5 tequila shots, $3-$12 apps",
+   "details": "Happy hour with $10 cocktails, $5 tequila shots and $3-$12 appetizers; the listing notes gluten-free/celiac options.",
+   "kind": "happy_hour",
+   "days": "",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Pilsen Yards / The Alderman",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "Half off draft cocktails and drafts",
+   "details": "Happy hour with 1/2 off draft cocktails and drafts; the listing notes no gluten-free happy hour apps.",
+   "kind": "happy_hour",
+   "days": "",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "El Berrinches Pilsen Restaurant",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "$6-$8 cocktails",
+   "details": "Happy hour cocktails priced $6-$8.",
+   "kind": "happy_hour",
+   "days": "",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Twisted Cantina",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "$2-$3 happy hour tacos before 7 PM",
+   "details": "Happy hour tacos priced $2-$3 before 7 PM, including cochinita pibil and Mexican steak tacos.",
+   "kind": "happy_hour",
+   "days": "",
+   "start": "",
+   "end": "19:00",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Pochos",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "Friday drink and food specials",
+   "details": "Friday happy hour specials on drinks and food, including adding fries for $2 to the Cuban sandwich or pollito frito.",
+   "kind": "happy_hour",
+   "days": "Fri",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.312deals.com/happy-hours/pilsen"
+  },
+  {
+   "businessName": "Thalia Hall",
+   "neighborhood": "Pilsen",
+   "address": "1807 S Allport St, Chicago, IL 60608",
+   "title": "$5 drafts, $6 wine, $8 cocktails on show nights",
+   "details": "Happy hour pours during show nights only, when doors open at the listed event times.",
+   "kind": "happy_hour",
+   "days": "Mon-Fri",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.spotd.biz/spots/thalia-hall"
+  },
+  {
+   "businessName": "Skylark",
+   "neighborhood": "Pilsen",
+   "address": "",
+   "title": "Neighborhood bar open late (hours listing)",
+   "details": "The Spotd listing shows Skylark open Sun-Fri 4 PM-midnight and Sat 4 PM-1 AM; no specific happy hour prices were found for it.",
+   "kind": "deal",
+   "days": "",
+   "start": "",
+   "end": "",
+   "endsOn": "",
+   "sourceUrl": "https://www.spotd.biz/spots/thalia-hall"
+  }
+ ],
+ "events": [
+  {
+   "title": "Face To Face with Sparta, The Bollweevils and Sludgeworth (Riot Fest Presents)",
+   "neighborhood": "Logan Square",
+   "venueName": "Concord Music Hall",
+   "date": "2026-12-12",
+   "time": "18:00",
+   "organizer": "Riot Fest Presents / Auris Presents",
+   "category": "Music",
+   "description": "Punk and rock bill at Concord Music Hall on Saturday, Dec. 12, listed by Do312 at 6 pm and by Concert Archives as a Dec. 12, 2026 show.",
+   "price": "",
+   "sourceUrl": "https://do312.com/events/2026/12/12"
+  },
+  {
+   "title": "Temples: The BLISS Tour with GIFT",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-12",
+   "time": "20:00",
+   "organizer": "Thalia Hall",
+   "category": "Music",
+   "description": "Neo-psychedelic rock headliner Temples plays Thalia Hall with opener GIFT on Saturday, Dec. 12.",
+   "price": "",
+   "sourceUrl": "https://www.stagespotter.com/chicago/venues/thalia-hall/events/temples-the-bliss-tour-with-gift-2026-12-12"
+  },
+  {
+   "title": "Intonation Winter Student Showcase",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-12",
+   "time": "10:30",
+   "organizer": "Intonation Music",
+   "category": "Arts",
+   "description": "Youth music student showcase running 10:30 AM to 1:30 PM at Thalia Hall on Dec. 12.",
+   "price": "",
+   "sourceUrl": "https://onestowatch.com/live/thalia-hall-upcoming-shows-chicago"
+  },
+  {
+   "title": "Elrow",
+   "neighborhood": "Pilsen",
+   "venueName": "Radius",
+   "date": "2026-12-12",
+   "time": "21:00",
+   "organizer": "Radius Chicago",
+   "category": "Nightlife",
+   "description": "Electronic/dance event Elrow at Radius in Pilsen on Saturday, Dec. 12.",
+   "price": "",
+   "sourceUrl": "https://do312.com/events/2026/12/12"
+  },
+  {
+   "title": "Weekend Nachos",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-12",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Weekend Nachos plays Subterranean on Saturday, Dec. 12, per the venue's JamBase calendar.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Student Comics Readings",
+   "neighborhood": "Wicker Park",
+   "venueName": "Quimby's Bookstore",
+   "date": "2026-12-12",
+   "time": "18:30",
+   "organizer": "Quimby's Bookstore",
+   "category": "Arts",
+   "description": "Readings of work by up-and-coming Chicago comics at Quimby's, 6:30–8:30 PM.",
+   "price": "",
+   "sourceUrl": "https://www.quimbys.com/blog"
+  },
+  {
+   "title": "Wicker Park Market Days",
+   "neighborhood": "Wicker Park",
+   "venueName": "Royal Palms Shuffleboard Club",
+   "date": "2026-12-13",
+   "time": "10:00",
+   "organizer": "Wicker Park Market Days",
+   "category": "Market",
+   "description": "Market with more than 20 vendors selling produce, meat, baked goods, prepared foods, beverages and flowers, 10 AM–2 PM (the listing gives the zip as 60614).",
+   "price": "Free",
+   "sourceUrl": "https://www.fairsandfestivals.net/events/details/2026-wicker-park-market-days"
+  },
+  {
+   "title": "Wicker Park's Indoor Farmer's Market",
+   "neighborhood": "Wicker Park",
+   "venueName": "Royal Palms Shuffleboard Club",
+   "date": "2026-12-13",
+   "time": "10:00",
+   "organizer": "Wicker Park Farmers Market",
+   "category": "Market",
+   "description": "Second winter season of the indoor market with 20+ vendors and free family programming, including children's activities hosted by Lemon Wedge Arts on Dec. 13.",
+   "price": "Free",
+   "sourceUrl": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2026-12-13"
+  },
+  {
+   "title": "The Rock and Roll Playhouse: Music of the Beatles for Kids",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-13",
+   "time": "11:30",
+   "organizer": "The Rock and Roll Playhouse",
+   "category": "Family",
+   "description": "Family-friendly kids concert of Beatles songs at Thalia Hall, 11:30 AM on Sunday, Dec. 13.",
+   "price": "",
+   "sourceUrl": "https://onestowatch.com/live/thalia-hall-upcoming-shows-chicago"
+  },
+  {
+   "title": "Letdown.",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-13",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Letdown. performs at Subterranean on Sunday, Dec. 13.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Open Mic Comedy",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2026-12-14",
+   "time": "20:30",
+   "organizer": "The Logan Theatre",
+   "category": "Arts",
+   "description": "Weekly open mic comedy every Monday at 8:30 PM, with sign-up at 8 PM.",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/movie/releaseDate"
+  },
+  {
+   "title": "SosMula",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-14",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "SosMula plays Subterranean on Monday, Dec. 14.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Movie Trivia Night",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2026-12-15",
+   "time": "20:00",
+   "organizer": "The Logan Theatre",
+   "category": "Community",
+   "description": "Weekly movie trivia every Tuesday at 8 PM hosted by Juli & Jamie.",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/movie/releaseDate"
+  },
+  {
+   "title": "Me+you",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-15",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Me+you performs at Subterranean on Tuesday, Dec. 15.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Emporium Melee Presents",
+   "neighborhood": "Logan Square",
+   "venueName": "Emporium Arcade Bar - Logan Square",
+   "date": "2026-12-16",
+   "time": "18:00",
+   "organizer": "Emporium Arcade Bar",
+   "category": "Nightlife",
+   "description": "Arcade-bar event running 6–11 PM on Wednesday, Dec. 16; the venue notes paid on-street parking on Milwaukee Ave and a short walk to the Blue Line California station.",
+   "price": "",
+   "sourceUrl": "https://do312.com/venues/emporium-arcade-bar-logan-square"
+  },
+  {
+   "title": "Johnnascus",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-17",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Johnnascus performs at Subterranean on Thursday, Dec. 17.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Clu(b)rat: Britt Startruck + DJ Darcy",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-17",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Nightlife",
+   "description": "DJ night at The Whistler on Dec. 17, per the venue's FOSH calendar.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Quimby's Holiday Humbug Party",
+   "neighborhood": "Wicker Park",
+   "venueName": "Quimby's Bookstore",
+   "date": "2026-12-18",
+   "time": "17:00",
+   "organizer": "Quimby's Bookstore",
+   "category": "Community",
+   "description": "Holiday party at Quimby's, 5:00–7:00 PM on Friday, Dec. 18.",
+   "price": "Free",
+   "sourceUrl": "https://www.quimbys.com/blog"
+  },
+  {
+   "title": "Dogs In A Pile",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-18",
+   "time": "20:30",
+   "organizer": "Thalia Hall and Deep Cut",
+   "category": "Music",
+   "description": "Dogs In A Pile presented by Thalia Hall and Deep Cut at 8:30 PM on Friday, Dec. 18.",
+   "price": "",
+   "sourceUrl": "https://www.sync2cal.com/local-events/chicago/thalia-hall"
+  },
+  {
+   "title": "Buen Viaje (December 2026 Edition)",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-18",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Music",
+   "description": "Buen Viaje's December edition at The Whistler on Dec. 18.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Joe Gorka - Nexus 6",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-18",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Joe Gorka with Nexus 6 at Subterranean on Friday, Dec. 18.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Saint Pepsi",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-19",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Saint Pepsi plays Subterranean on Saturday, Dec. 19.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Pivot Gang x Saba – John Walt Day + 10 years of Bucket List Celebration",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-19",
+   "time": "21:00",
+   "organizer": "Thalia Hall",
+   "category": "Music",
+   "description": "Pivot Gang and Saba celebrate John Walt Day and 10 years of Bucket List; sources list the start as 9 PM (sync2cal) and 8 PM (Ticketmaster).",
+   "price": "",
+   "sourceUrl": "https://www.sync2cal.com/local-events/chicago/thalia-hall"
+  },
+  {
+   "title": "DJ John Simmons",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-19",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Nightlife",
+   "description": "DJ John Simmons at The Whistler on Dec. 19.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Midnight Blue",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-20",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Midnight Blue at Subterranean on Sunday, Dec. 20.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Mariachi Herencia De México – A Mariachi Christmas",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-20",
+   "time": "20:00",
+   "organizer": "Thalia Hall",
+   "category": "Music",
+   "description": "Holiday mariachi program at Thalia Hall; sync2cal lists 8 PM and Ticketmaster lists 7 PM.",
+   "price": "",
+   "sourceUrl": "https://www.sync2cal.com/local-events/chicago/thalia-hall"
+  },
+  {
+   "title": "KILL SANTA comedy show",
+   "neighborhood": "Logan Square",
+   "venueName": "Cole's Bar",
+   "date": "2026-12-20",
+   "time": "18:30",
+   "organizer": "Nick Emeka",
+   "category": "Arts",
+   "description": "Holiday comedy spectacle at Cole's Bar with stand-up, dirty Christmas carols and the first annual Miss Abominable Snowman 2026 Pageant; tickets via link in the bar's bio.",
+   "price": "",
+   "sourceUrl": "https://www.instagram.com/colesbar?hl=en"
+  },
+  {
+   "title": "Chicago Punk Book Club: I'm Not Holding Your Coat",
+   "neighborhood": "Wicker Park",
+   "venueName": "Quimby's Bookstore",
+   "date": "2026-12-20",
+   "time": "11:00",
+   "organizer": "Quimby's Bookstore",
+   "category": "Community",
+   "description": "Virtual interview with author Nancy Barile hosted in person at Quimby's and via Zoom, 11 AM–1 PM.",
+   "price": "",
+   "sourceUrl": "https://www.quimbys.com/blog"
+  },
+  {
+   "title": "The Sugar Foot!",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-20",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Music",
+   "description": "The Sugar Foot! at The Whistler on Dec. 20.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Unfamiliar Sessions Jam with Jade the Ivy",
+   "neighborhood": "Logan Square",
+   "venueName": "Cole's Bar",
+   "date": "2026-12-21",
+   "time": "",
+   "organizer": "Unfamiliar Sessions",
+   "category": "Music",
+   "description": "The last jam of the year at Cole's Bar, featuring Jade the Ivy performing original music with food by chef Desroyalty.",
+   "price": "",
+   "sourceUrl": "https://www.instagram.com/colesbar?hl=en"
+  },
+  {
+   "title": "Relax Attack Jazz Series: The Riley Martin Trio",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-22",
+   "time": "",
+   "organizer": "The Whistler / Relax Attack Jazz Series",
+   "category": "Music",
+   "description": "Jazz trio performance in The Whistler's Relax Attack Jazz Series on Dec. 22.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "A Night with DJ Mochi",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-23",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Nightlife",
+   "description": "DJ Mochi at The Whistler on Dec. 23.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "A Very Longman Christmas",
+   "neighborhood": "Logan Square",
+   "venueName": "Longman & Eagle",
+   "date": "2026-12-24",
+   "time": "",
+   "organizer": "Longman & Eagle",
+   "category": "Food",
+   "description": "Christmas Eve dinner at the Michelin Bib Gourmand restaurant with a holiday grazing table, house-made potato pierogies with winter truffle, prime rib roast and Fernet chocolate truffles with Christmas cookies; tickets available.",
+   "price": "",
+   "sourceUrl": "https://ma.to/venue/longmanandeagle"
+  },
+  {
+   "title": "Batman Returns (1992) late show",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2026-12-25",
+   "time": "23:00",
+   "organizer": "The Logan Theatre",
+   "category": "Arts",
+   "description": "Late-night 11 PM screening of Batman Returns; the theater also screens it Dec. 26–28 and Dec. 30.",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/printshowtimes"
+  },
+  {
+   "title": "Goodfellas (1990) late show",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2026-12-26",
+   "time": "23:00",
+   "organizer": "The Logan Theatre",
+   "category": "Arts",
+   "description": "11 PM screening of Goodfellas, part of the theater's late-night series (also Dec. 27, 28, 30 and Jan. 1–4, 6).",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/printshowtimes"
+  },
+  {
+   "title": "TRANSITIONS: Conrad Taylor (360°)",
+   "neighborhood": "Logan Square",
+   "venueName": "Concord Music Hall",
+   "date": "2026-12-26",
+   "time": "22:00",
+   "organizer": "TRANSITIONS / Concord Music Hall",
+   "category": "Nightlife",
+   "description": "Conrad Taylor plays a 360° TRANSITIONS show at Concord Music Hall on Saturday, Dec. 26, listed at 10 PM.",
+   "price": "",
+   "sourceUrl": "https://ra.co/clubs/81160"
+  },
+  {
+   "title": "Heavyweight Soul: Mr. JayToo",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-26",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Nightlife",
+   "description": "Heavyweight Soul with Mr. JayToo at The Whistler on Dec. 26.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Chronic",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2026-12-27",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Chronic at Subterranean on Sunday, Dec. 27.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Wicker Park's Indoor Farmer's Market",
+   "neighborhood": "Wicker Park",
+   "venueName": "Royal Palms Shuffleboard Club",
+   "date": "2026-12-27",
+   "time": "10:00",
+   "organizer": "Wicker Park Farmers Market",
+   "category": "Market",
+   "description": "Indoor winter market, 10 AM–2 PM, free to attend; the series continues on select Sundays through the winter.",
+   "price": "Free",
+   "sourceUrl": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2026-12-27"
+  },
+  {
+   "title": "Wool Moon",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-29",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Music",
+   "description": "Wool Moon at The Whistler on Dec. 29.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "BOOTS NYE: Dylan Brady + umru + MISS MADELINE (TRANSITIONS)",
+   "neighborhood": "Logan Square",
+   "venueName": "Concord Music Hall",
+   "date": "2026-12-31",
+   "time": "22:00",
+   "organizer": "TRANSITIONS / Concord Music Hall",
+   "category": "Nightlife",
+   "description": "New Year's Eve edition of TRANSITIONS at Concord Music Hall with Dylan Brady, umru and MISS MADELINE, 10 PM start.",
+   "price": "",
+   "sourceUrl": "https://ra.co/clubs/81160"
+  },
+  {
+   "title": "House Calls 'In the Round' with Paul Woolford AKA Special Request",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2026-12-31",
+   "time": "22:00",
+   "organizer": "Thalia Hall",
+   "category": "Nightlife",
+   "description": "New Year's Eve House Calls 'In the Round' set from Paul Woolford AKA Special Request; sync2cal lists 10 PM, Ticketmaster lists 9 PM.",
+   "price": "",
+   "sourceUrl": "https://www.sync2cal.com/local-events/chicago/thalia-hall"
+  },
+  {
+   "title": "Club S\\T – NYE",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2026-12-31",
+   "time": "",
+   "organizer": "The Whistler",
+   "category": "Nightlife",
+   "description": "Club S\\T New Year's Eve party at The Whistler on Dec. 31.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "New Year's Eve Party at Federales Logan Square",
+   "neighborhood": "Logan Square",
+   "venueName": "Federales Logan Square",
+   "date": "2026-12-31",
+   "time": "21:00",
+   "organizer": "Federales Logan Square",
+   "category": "Nightlife",
+   "description": "9 PM–1 AM party with premium open bar, food buffet and midnight champagne toast; tickets start at $75 with tiered pricing.",
+   "price": "From $75",
+   "sourceUrl": "https://www.federaleslogan.com/new-years-eve"
+  },
+  {
+   "title": "Sheryl Youngblood Band – Ring In 2027 NYE Bash",
+   "neighborhood": "Logan Square",
+   "venueName": "Rosa's Lounge",
+   "date": "2026-12-31",
+   "time": "21:30",
+   "organizer": "Rosa's Lounge",
+   "category": "Music",
+   "description": "Soul-blues New Year's Eve show starting 9:30 PM and including Rosa's After Hours show at 11 PM plus a free champagne toast at midnight.",
+   "price": "$40 advance / $50 door",
+   "sourceUrl": "https://www.rosaslounge.com/shows/394178"
+  },
+  {
+   "title": "A Pilsen New Year's Eve at Simone's",
+   "neighborhood": "Pilsen",
+   "venueName": "Simone's Bar",
+   "date": "2026-12-31",
+   "time": "20:00",
+   "organizer": "Simone's Bar / Kombi",
+   "category": "Nightlife",
+   "description": "Two-room 21+ New Year's extravaganza, 8 PM–2 AM, with DJs, 50/50 raffle, photo booth, confetti blasts and a free champagne jello shot at the door.",
+   "price": "$5–$20 by entry time",
+   "sourceUrl": "https://www.eventbrite.com/e/a-pilsen-new-years-eve-tickets-2004876722246"
+  },
+  {
+   "title": "D.O.D with Chris Luno b2b Gene Farris",
+   "neighborhood": "Pilsen",
+   "venueName": "Radius",
+   "date": "2026-12-31",
+   "time": "22:00",
+   "organizer": "Radius Chicago",
+   "category": "Nightlife",
+   "description": "18+ New Year's Eve show at Radius with doors at 10 PM.",
+   "price": "",
+   "sourceUrl": "https://onestowatch.com/live/chicago-new-years-eve-2026"
+  },
+  {
+   "title": "New Year's Eve at Fatpour Tap Works",
+   "neighborhood": "Wicker Park",
+   "venueName": "Fatpour Tap Works - Wicker Park",
+   "date": "2026-12-31",
+   "time": "",
+   "organizer": "Fatpour Tap Works",
+   "category": "Nightlife",
+   "description": "New Year's celebration at Wicker Park's large taproom with over-the-top drinks, music, table selections and private-room options.",
+   "price": "",
+   "sourceUrl": "https://www.choosechicago.com/event/new-years-eve-chicago-at-fatpour"
+  },
+  {
+   "title": "The Official New Years Eve Bar Crawl – Wicker Park",
+   "neighborhood": "Wicker Park",
+   "venueName": "Innjoy",
+   "date": "2026-12-31",
+   "time": "17:00",
+   "organizer": "Elevate Crawls",
+   "category": "Nightlife",
+   "description": "21+ bar crawl running 5 PM–1 AM with registration required between 5 and 7 PM; stops listed include Desert Fox and Black Hole Bar.",
+   "price": "",
+   "sourceUrl": "https://www.eventbrite.com/e/the-official-new-years-eve-bar-crawl-chicago-wicker-park-tickets-1985646711767"
+  },
+  {
+   "title": "First Fridays Art Walk",
+   "neighborhood": "Wicker Park",
+   "venueName": "Jackson Junge Gallery",
+   "date": "2027-01-01",
+   "time": "18:00",
+   "organizer": "Wicker Park Bucktown Chamber of Commerce",
+   "category": "Arts",
+   "description": "Monthly art walk organized by the Wicker Park Bucktown Chamber of Commerce, 6–8 PM (also listed for Jan. 8 and Jan. 15).",
+   "price": "Free",
+   "sourceUrl": "https://www.choosechicago.com/event/series/wicker-park-bucktowns-first-fridays-art-walk"
+  },
+  {
+   "title": "PRIVILEGE OF THE MANAFARIAC: The Birthing, featuring Nefariac",
+   "neighborhood": "Logan Square",
+   "venueName": "Cole's Bar",
+   "date": "2027-01-01",
+   "time": "",
+   "organizer": "NEFARIAC",
+   "category": "Music",
+   "description": "First of a five-show January concert series at Cole's Bar documenting 'electronic rock and roll,' with Nefariac, Bobby Conn & Monica Bou Bou.",
+   "price": "",
+   "sourceUrl": "https://app.opendate.io/e/rocknite-presents-december-08-2026-741461"
+  },
+  {
+   "title": "Goodfellas (1990) late show",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2027-01-01",
+   "time": "23:00",
+   "organizer": "The Logan Theatre",
+   "category": "Arts",
+   "description": "New Year's Day 11 PM screening of Goodfellas in the theater's late-night series.",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/printshowtimes"
+  },
+  {
+   "title": "Logan Art Mart",
+   "neighborhood": "Logan Square",
+   "venueName": "Federales Logan Square",
+   "date": "2027-01-02",
+   "time": "14:00",
+   "organizer": "Federales Logan Square",
+   "category": "Market",
+   "description": "First-Saturday art market from 2–5 PM with local artists, vendors, music and live art demonstrations; select events include a chance to win $500 in Federales/My4C Rewards.",
+   "price": "",
+   "sourceUrl": "https://www.federaleslogan.com/posts/things-to-do-in-logan-square-events-specials-and-fun-at-federales"
+  },
+  {
+   "title": "Brewery Tour",
+   "neighborhood": "Logan Square",
+   "venueName": "Revolution Brewing",
+   "date": "2027-01-02",
+   "time": "",
+   "organizer": "Revolution Brewing",
+   "category": "Food",
+   "description": "Public tour of the brewery and production facility on Saturday, Jan. 2, 2027; tickets are sold through Revolution's Tours & Events page.",
+   "price": "",
+   "sourceUrl": "https://revolution-brewing.myshopify.com/collections/tours-events"
+  },
+  {
+   "title": "The 1-800s",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2027-01-02",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "The 1-800s play Subterranean on Saturday, Jan. 2, 2027.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "John Primer & The Real Deal Blues Band",
+   "neighborhood": "Logan Square",
+   "venueName": "Rosa's Lounge",
+   "date": "2027-01-02",
+   "time": "21:30",
+   "organizer": "Rosa's Lounge",
+   "category": "Music",
+   "description": "John Primer & The Real Deal Blues Band bring 'Real Deal Chicago Blues' back to Rosa's Lounge at 9:30 PM.",
+   "price": "",
+   "sourceUrl": "https://johnprimerblues.com/event/6830837/790591483/chicago-il"
+  },
+  {
+   "title": "Let's Do Some Effin' Yoga",
+   "neighborhood": "Logan Square",
+   "venueName": "Emporium Arcade Bar - Logan Square",
+   "date": "2027-01-03",
+   "time": "",
+   "organizer": "Baam",
+   "category": "Fitness",
+   "description": "Yoga session hosted by Baam at Emporium Arcade Bar Logan Square on Jan. 3.",
+   "price": "",
+   "sourceUrl": "https://ma.to/event/lets-do-some-effin-yoga-03-jan-2027"
+  },
+  {
+   "title": "Relax Attack Jazz Series: The Whistler Jam (January)",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2027-01-05",
+   "time": "",
+   "organizer": "The Whistler / Relax Attack Jazz Series",
+   "category": "Music",
+   "description": "January edition of the Relax Attack Jazz Series jam at The Whistler on Jan. 5.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Getting Started Session | Pilsen",
+   "neighborhood": "Pilsen",
+   "venueName": "Venue not specified in the listing",
+   "date": "2027-01-05",
+   "time": "10:00",
+   "organizer": "National Able Network",
+   "category": "Workshop",
+   "description": "Career-services information session in Pilsen, 10–11 AM on Jan. 5, 2027; the calendar snippet does not name the street address.",
+   "price": "Free",
+   "sourceUrl": "https://www.nationalable.org/calendar"
+  },
+  {
+   "title": "Relax Attack Jazz Series: Michael Hudson-Casanova Trio",
+   "neighborhood": "Logan Square",
+   "venueName": "The Whistler",
+   "date": "2027-01-06",
+   "time": "",
+   "organizer": "The Whistler / Relax Attack Jazz Series",
+   "category": "Music",
+   "description": "Michael Hudson-Casanova Trio performs in the Relax Attack Jazz Series on Jan. 6, 2027.",
+   "price": "",
+   "sourceUrl": "https://fosh.live/venues/the-whistler"
+  },
+  {
+   "title": "Alan Vuong",
+   "neighborhood": "Wicker Park",
+   "venueName": "Subterranean",
+   "date": "2027-01-07",
+   "time": "",
+   "organizer": "Subterranean",
+   "category": "Music",
+   "description": "Alan Vuong at Subterranean on Thursday, Jan. 7, 2027.",
+   "price": "",
+   "sourceUrl": "https://www.jambase.com/venue/subterranean"
+  },
+  {
+   "title": "Monthly Healing Arts Branch Meeting",
+   "neighborhood": "Logan Square",
+   "venueName": "Hairpin Arts Center",
+   "date": "2027-01-07",
+   "time": "18:30",
+   "organizer": "Hairpin Arts Center",
+   "category": "Community",
+   "description": "Monthly meeting at Hairpin Arts Center on Jan. 7, 2027 at 6:30 PM, with live DJs, vendors and a special performance from Lili Mac (per the venue's post).",
+   "price": "",
+   "sourceUrl": "https://www.facebook.com/HairpinArtsCenter"
+  },
+  {
+   "title": "Dues Are Paid – Live Pro Wrestling",
+   "neighborhood": "Logan Square",
+   "venueName": "Logan Square Auditorium",
+   "date": "2027-01-08",
+   "time": "20:00",
+   "organizer": "Eventbrite listing (organizer not named in excerpt)",
+   "category": "Community",
+   "description": "Pro wrestling show billed as the first event of 2027, 8–11 PM on Friday, Jan. 8; listing states no refunds.",
+   "price": "",
+   "sourceUrl": "https://www.eventbrite.com/e/dues-are-paid-live-pro-wrestling-tickets-2005989167600"
+  },
+  {
+   "title": "Blade Runner – The Final Cut (2007) late show",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2027-01-08",
+   "time": "23:00",
+   "organizer": "The Logan Theatre",
+   "category": "Arts",
+   "description": "11 PM late-night screening of Blade Runner – The Final Cut (also Jan. 9, 10, 11, 13).",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/printshowtimes"
+  },
+  {
+   "title": "Second Fridays Gallery Night",
+   "neighborhood": "Pilsen",
+   "venueName": "Chicago Arts District (info center)",
+   "date": "2027-01-08",
+   "time": "",
+   "organizer": "Podmajersky, Inc. / Chicago Arts District",
+   "category": "Arts",
+   "description": "Free self-guided walk through galleries and artists' studios along South Halsted Street (1711–2005 S Halsted), held on the 2nd Friday of each month in Pilsen East.",
+   "price": "Free",
+   "sourceUrl": "http://podmajersky.com"
+  },
+  {
+   "title": "Crepusculine Exhibition by Conor Stechschulte – Closing Reception",
+   "neighborhood": "Wicker Park",
+   "venueName": "Quimby's Bookstore",
+   "date": "2027-01-09",
+   "time": "17:00",
+   "organizer": "Quimby's Bookstore",
+   "category": "Arts",
+   "description": "Closing reception for Conor Stechschulte's Crepusculine exhibition, 5:00–7:00 PM on Jan. 9.",
+   "price": "Free",
+   "sourceUrl": "https://www.quimbys.com/blog?p=17757"
+  },
+  {
+   "title": "Earlybirds Club (sold out)",
+   "neighborhood": "Pilsen",
+   "venueName": "Thalia Hall",
+   "date": "2027-01-09",
+   "time": "19:00",
+   "organizer": "Thalia Hall",
+   "category": "Music",
+   "description": "Earlybirds Club at Thalia Hall is sold out; sync2cal lists 7 PM and Ticketmaster 6 PM, with resale listings from about $136.",
+   "price": "Sold out (resale from $136)",
+   "sourceUrl": "https://www.sync2cal.com/local-events/chicago/thalia-hall"
+  },
+  {
+   "title": "Wicker Park's Indoor Farmer's Market",
+   "neighborhood": "Wicker Park",
+   "venueName": "Royal Palms Shuffleboard Club",
+   "date": "2027-01-10",
+   "time": "10:00",
+   "organizer": "Wicker Park Farmers Market",
+   "category": "Market",
+   "description": "Sunday winter market, 10 AM–2 PM, free to enter and accepting SNAP/Link; children's activities hosted by Goddard School River West on Jan. 10.",
+   "price": "Free",
+   "sourceUrl": "https://marketdaytoday.com/chicago-farmers-markets-open-this-winter"
+  },
+  {
+   "title": "Blade Runner – The Final Cut (2007) late show",
+   "neighborhood": "Logan Square",
+   "venueName": "The Logan Theatre",
+   "date": "2027-01-10",
+   "time": "23:00",
+   "organizer": "The Logan Theatre",
+   "category": "Arts",
+   "description": "Sunday 11 PM screening of Blade Runner – The Final Cut in the late-night series.",
+   "price": "",
+   "sourceUrl": "https://www.thelogantheatre.com/printshowtimes"
+  },
+  {
+   "title": "Ninajirachi",
+   "neighborhood": "Pilsen",
+   "venueName": "Radius",
+   "date": "2027-01-10",
+   "time": "18:30",
+   "organizer": "Radius Chicago",
+   "category": "Music",
+   "description": "Ninajirachi with mgna crrrta and Ikeda at Radius; UnderOwl lists doors at 18:30 on Jan. 10, 2027 while Songkick lists the show as Jan. 11.",
+   "price": "",
+   "sourceUrl": "https://underowl.net/en/calendar/event/16995"
+  },
+  {
+   "title": "National Museum of Mexican Art – ¡TINTA ARDIENTE! and Vivir la Tierra exhibitions",
+   "neighborhood": "Pilsen",
+   "venueName": "National Museum of Mexican Art",
+   "date": "2026-12-12",
+   "time": "",
+   "organizer": "National Museum of Mexican Art",
+   "category": "Arts",
+   "description": "Ongoing exhibitions open during the window (¡TINTA ARDIENTE! Oct 16, 2026–Feb 21, 2027; Vivir la Tierra Aug 15, 2026–Feb 7, 2027) with free admission always.",
+   "price": "Free",
+   "sourceUrl": "https://nationalmuseumofmexicanart.org/visit"
+  }
+ ],
+ "organizers": [
+  {
+   "name": "Logan Square Chamber of Commerce (LSCC)",
+   "kind": "chamber",
+   "neighborhood": "Logan Square",
+   "focus": "Business-district chamber at 2808 N. Milwaukee Ave. (the city's chamber list gives 3147 W. Logan Blvd.) that lists community, food-and-drink and talk events and runs the 2026–27 Logan Square Indoor Farmers Market.",
+   "website": "https://www.loganchamber.org",
+   "sourceUrl": "https://www.loganchamber.org/logan-chamber-events"
+  },
+  {
+   "name": "Wicker Park & Bucktown Chamber of Commerce (and SSA #33)",
+   "kind": "chamber",
+   "neighborhood": "Wicker Park",
+   "focus": "Chamber and Special Service Area #33 at 1414 N. Ashland Ave. that supports local businesses and runs façade rebate and graffiti abatement programs alongside neighborhood events.",
+   "website": "https://www.wickerparkbucktown.com",
+   "sourceUrl": "https://www.wickerparkbucktown.com/business-essentials"
+  },
+  {
+   "name": "Pilsen Chamber of Commerce",
+   "kind": "chamber",
+   "neighborhood": "Pilsen",
+   "focus": "Chamber at 1419 W. 18th St. whose mission is to create an inclusive economic environment for businesses.",
+   "website": "",
+   "sourceUrl": "https://www.facebook.com/Pilsenchamberofcommerce"
+  },
+  {
+   "name": "United Merchants of Pilsen Chamber of Commerce",
+   "kind": "chamber",
+   "neighborhood": "Pilsen",
+   "focus": "Nonprofit merchants' chamber at 1810 S. Allport St. that seeks to serve the community, improve it visually and economically, and unite local businesses.",
+   "website": "",
+   "sourceUrl": "https://www.facebook.com/UMPCC"
+  },
+  {
+   "name": "Palenque Logan Square Neighborhood Association (LSNA)",
+   "kind": "nonprofit",
+   "neighborhood": "Logan Square",
+   "focus": "Multi-issue community organization at 2840 N. Milwaukee Ave. serving Logan Square, Hermosa and Avondale residents through issue campaigns, programs and a Community Solidarity Fund.",
+   "website": "https://www.palenquelsna.org",
+   "sourceUrl": "https://www.palenquelsna.org/lsna-updates"
+  },
+  {
+   "name": "Logan Square Preservation",
+   "kind": "community group",
+   "neighborhood": "Logan Square",
+   "focus": "501c3 advocacy organization and neighborhood historical society founded in 1980 that holds public membership meetings every third Thursday at the Minnekirken (2614 N. Kedzie Ave.) and partners with Comfort Station on programming.",
+   "website": "https://www.logansquarepreservation.org",
+   "sourceUrl": "https://www.logansquarepreservation.org/about"
+  },
+  {
+   "name": "Pilsen Neighbors Community Council",
+   "kind": "nonprofit",
+   "neighborhood": "Pilsen",
+   "focus": "Community council at 2026 S. Blue Island Ave. running leadership, education, legal and business-incubator programs and organizing the free Fiesta del Sol festival.",
+   "website": "https://www.pilsenneighbors.org",
+   "sourceUrl": "https://www.pilsenneighbors.org/aboutus"
+  },
+  {
+   "name": "The Pilsen Alliance",
+   "kind": "nonprofit",
+   "neighborhood": "Pilsen",
+   "focus": "Pilsen community organization based at 1744 W. 18th St. working on neighborhood organizing and advocacy.",
+   "website": "https://www.thepilsenalliance.org",
+   "sourceUrl": "https://www.thepilsenalliance.org/our-organization-1-1"
+  },
+  {
+   "name": "Logan Square Arts Festival / Logan Square Arts Foundation",
+   "kind": "organizer",
+   "neighborhood": "Logan Square",
+   "focus": "Runs the annual Logan Square Arts Festival, which since 2009 has drawn over 400,000 guests and highlights artists, neighborhood restaurants and local music venues, with vendor, volunteer and booking contacts.",
+   "website": "https://logansquareaf.com",
+   "sourceUrl": "https://logansquareaf.com"
+  },
+  {
+   "name": "Comfort Station NFP",
+   "kind": "nonprofit",
+   "neighborhood": "Logan Square",
+   "focus": "501c3 nonprofit at 2579 N. Milwaukee Ave. that partners with Logan Square Preservation to run exhibitions, concerts, film screenings and workshops in and around the historic Comfort Station building.",
+   "website": "https://comfortstationlogansquare.org",
+   "sourceUrl": "https://comfortstationlogansquare.org/history"
+  },
+  {
+   "name": "Pilsen Arts & Community House",
+   "kind": "community group",
+   "neighborhood": "Pilsen",
+   "focus": "Volunteer-led organization at 1637 W. 18th St. that runs art nights, coworking days and community markets and coordinates the Pilsen Open Studios neighborhood art walk.",
+   "website": "https://www.pilsenartscommunityhouse.org",
+   "sourceUrl": "https://www.pilsenartscommunityhouse.org/pos-map"
+  },
+  {
+   "name": "Fiesta del Sol (Pilsen Neighbors Community Council)",
+   "kind": "organizer",
+   "neighborhood": "Pilsen",
+   "focus": "The country's largest free Latino festival, held July 23–26, 2026 on 18th Street between Ashland and Morgan (1400 W. Cermak) and organized by Pilsen Neighbors Community Council.",
+   "website": "",
+   "sourceUrl": "https://www.facebook.com/FiestaDelSolChi"
+  }
+ ]
+}

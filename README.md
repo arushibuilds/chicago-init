@@ -2,50 +2,76 @@
 
 **Where Chicago goes to get LOCAL.**
 
-## Problem
+A neighborhood dashboard that opens with one question: *what are you looking for today?* Events, deals, happy hours, third spaces with live seats, venues for rent and the people organizing things, all in one place.
 
-Small businesses in Chicago have unused capacity (empty seats, quiet hours, event space) and deals nobody nearby hears about. Locals have no single place to see **what sales, deals and events are going on around them**, right now. Hosts looking for venues have the same gap.
+## Problems
 
-> Draft: problem statement to be expanded.
+| Who | Problem |
+| --- | --- |
+| Residents | Sales and events around them are scattered across platforms |
+| Small businesses | Limited visibility without paying for ads or posting constantly |
+| Venue owners | Spaces sit underused |
+| Third-space seekers | Hard to find welcoming spaces outside work and home |
+| Neighborhoods | No central, live source of community info |
+
+Background research: [docs/research.md](docs/research.md). In the Chicagoland Chamber/UIC survey, marketing was the top reason owners expected to need more capital.
 
 ## Users
 
-| User | Need |
-| --- | --- |
-| Venue owners / small businesses | Fill seats and space, promote happy hours and events |
-| People looking for third spaces | Find somewhere to go right now, with seats available |
-| Event hosts / organizers | Find and book venues for their events |
+Residents, business owners, third-space seekers, venue owners, event hosts and organizers.
 
 ## Features
 
-See [docs/MVP.md](docs/MVP.md) for MVP scope and tech plan.
+1. **Partner portal:** claim a pre-built business profile and manage it.
+2. **Happy hours:** weekly schedule with an "on now" view.
+3. **Live seat availability:** the business sets max occupancy and controls the open seat count. Counts older than 2 hours are marked out of date.
+4. **Claimable profiles:** every business has a profile before its owner signs up, seeded from the web with Tavily.
+5. **Venue registration:** list a space for rent with capacity, amenities and price.
+6. **Hosts and organizers:** publish events at a listed venue or anywhere else, and request a venue.
 
-### 1. Chicago Business Partner Portal
-- Pre-built profile for each business, which the owner can claim
-- Owner manages listing details, hours and offers
+## Testing scenarios
 
-### 2. Happy Hours
-- Businesses post happy hour times and deals
-- Users browse what is on now and nearby
+All six are covered by `tests/e2e.cjs` (15 checks, all passing).
 
-### 3. Deals (what's for sale)
-- Businesses post sales and deals with an end date
-- Users see active deals around them, nearest first
+| Persona | Scenario |
+| --- | --- |
+| Resident | Signs in and sees events and deals around them |
+| Business owner | Claims a profile, sets live seats and posts a deal to increase foot traffic |
+| Third-space seeker | Filters for wifi, outlets and quiet |
+| Venue owner | Lists a space for rent and receives booking requests |
+| Organizer | Requests a venue and hosts an event |
+| System | An expired promotion is removed immediately |
 
-### 4. Live Seat Availability
-- Business sets max occupancy
-- Business controls live seat count shown to users
+## Tavily
 
-### 5. Venue Registration
-- Register where an event is hosted
-- Venue details: space, capacity, amenities
+- **Research:** seed data (events, promotions, organizers, community groups, places) for Logan Square, Wicker Park and Pilsen comes from Tavily research runs, imported with `npm run import-research -- <events.json> <places.json>`.
+- **Entity:** "Build my profile from the web" in the partner portal calls `/api/entity`, a Netlify Function that uses Tavily search to draft a business profile (summary, address, website, sources).
 
-### 6. Hosts / Organizers
-- Hosts can be independent of the venue
-- Hosts provide event details or describe the space they need
+## Run it
 
-## Testing Scenario
+```bash
+npm install
+```
 
-1. User sees what is going on around them:
-   - Events
-   - What's for sale: the deals
+```bash
+npm run dev
+```
+
+Tests (build, serve, then run):
+
+```bash
+npm run build && npm run preview -- --port 4173
+```
+
+```bash
+BASE_URL=http://localhost:4173 npm run test:e2e
+```
+
+## Deploy (Netlify)
+
+`netlify.toml` builds with `npm run build` and publishes `dist`. Set **`TAVILY_API_KEY`** in Netlify environment variables so the Entity lookup works.
+
+## Prototype limits
+
+- Sign-in is a persona picker, no passwords.
+- Data is saved in the browser (localStorage), so changes are visible only in that browser. A shared backend is the next step.
