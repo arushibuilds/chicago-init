@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Tokens and sticker classes copied from the owner Portal (chi-init) so both apps look like one brand.
+   Mobile additions are at the bottom. */
+@theme {
+  --color-ink: #14121f;
+  --color-plum: #1f1d2e;
+  --color-plum-2: #2a2740;
+  --color-line: #0b0a12;
+  --color-cream: #fff8e7;
+  --color-haze: #b9b3cc;
+  --color-sun: #ffd23f;
+  --color-tomato: #ff6b4a;
+  --color-mint: #3ddc97;
+  --color-sky: #4cc9f0;
+  --color-bubble: #ff5d8f;
+
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-atkinson);
+
+  --shadow-hard: 4px 4px 0 0 var(--color-line);
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-line);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-ink);
+  /* Faint halftone dots, like newsprint under a comic panel. */
+  background-image: radial-gradient(rgb(255 248 231 / 0.05) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--color-cream);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+/* Sticker card: ink outline and a hard shadow in the card's accent color. */
+.sticker {
+  background: var(--color-plum);
+  border: 3px solid var(--color-line);
+  box-shadow: 6px 6px 0 0 var(--accent, var(--color-sun));
+}
+
+/* Chunky press effect for buttons: they sink into their shadow on press. */
+.press {
+  border: 2.5px solid var(--color-line);
+  box-shadow: var(--shadow-hard);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--color-line);
+}
+
+@keyframes flash-outline {
+  0%, 100% { border-color: var(--color-line); }
+  50% { border-color: var(--accent, var(--color-sun)); }
+}
+.flashing {
+  animation: flash-outline 1.2s steps(2, jump-none) infinite;
+}
+
+.tilt-l { rotate: -2deg; }
+.tilt-r { rotate: 1.5deg; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Mobile additions ---------- */
+
+/* Smaller hard shadows on phones so cards fit the narrow screen. */
+@media (max-width: 640px) {
+  .sticker { box-shadow: 4px 4px 0 0 var(--accent, var(--color-sun)); }
+}
+
+/* Sticker cards that act as buttons sink into their colored shadow. */
+.press-sticker {
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.press-sticker:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--accent, var(--color-sun));
+}
+
+/* Room for notches and the home indicator when installed. */
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flashing { animation: none; border-color: var(--accent, var(--color-sun)); }
+  .press, .press-sticker { transition: none; }
+}
