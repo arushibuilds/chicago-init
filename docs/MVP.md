@@ -1,6 +1,6 @@
 # Chi-init MVP Scope and Tech Plan
 
-Status: Draft v0.1
+Status: v0.2, prototype built 2026-12-12
 
 ## 1. MVP Goal
 
@@ -39,20 +39,29 @@ Launch in 1 to 2 neighborhoods (for example Logan Square and Wicker Park) with 2
 2. **Venue owner:** find business → claim → verify → set max occupancy and happy hours → update seats during service.
 3. **Host / organizer:** sign up → browse event-capable venues by capacity and amenities → send inquiry → continue by email.
 
-## 4. Testing Scenario
+## 4. Testing Scenarios
 
-User logs in to see what is going on around them: events, and what's for sale (the deals). Automated in `tests/e2e.cjs`.
+1. Resident logs in and sees events and deals around them.
+2. Business owner claims a profile and increases foot traffic (live seats, deals, happy hours).
+3. Third-space seeker filters for wifi, outlets and quiet.
+4. Venue owner rents out their space.
+5. Organizer hosts an event.
+6. System removes an expired promotion immediately.
 
-## 5. Build Status
+## 5. Build Status (prototype, 2026-12-12)
 
-| Item | Status |
+Rebuilt from scratch as a dashboard ("What are you looking for today?").
+
+| Area | Status |
 | --- | --- |
-| Login (demo accounts, signed session cookie) | Built |
-| Around me feed: events, deals, happy hours now, seats | Built |
-| Business pages and claim (no verification yet) | Built |
-| Partner portal: seats, max occupancy, deals, happy hours | Built |
-| Host: browse venues, publish events | Built |
-| Supabase, real sign-up, map view, host inquiries, admin | Not started |
+| Stack | Vite + React + TypeScript + Tailwind, static on Netlify, one Netlify Function |
+| Sign-in | Persona picker: Resident, Business owner, Third-space seeker, Venue owner, Organizer |
+| Data | Seeded from Tavily research (40 places, 71 events, 53 promotions, 12 organizers across Logan Square, Wicker Park, Pilsen). Saved in localStorage. |
+| Tavily Entity | `/api/entity` drafts a business profile from the web. Needs `TAVILY_API_KEY` in Netlify. |
+| Expiry | Expired deals are deleted on load and checked every second |
+| Tests | `tests/e2e.cjs`, 15 checks covering all 6 scenarios, all passing |
+
+The stack below is the target for the real product (shared data, accounts, verification). The prototype keeps the same data shapes so it can move over.
 
 ## 6. Tech Plan
 

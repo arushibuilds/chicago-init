@@ -1,12 +1,11 @@
 [build]
-  # Repo root. Overrides the "Base directory" UI setting, which was set to "main" and broke builds.
+  # Repo root. Overrides the project's "Base directory" UI setting (it was set to "main", which broke builds).
   base = "/"
   command = "npm run build"
-  publish = ".next"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
 
-# Declared explicitly: without it Netlify can publish .next as plain static files (every page 404s).
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+[functions]
+  directory = "netlify/functions"

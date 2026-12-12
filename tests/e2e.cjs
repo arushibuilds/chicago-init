@@ -1,126 +1,154 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script that uses the preinstalled Playwright */
-// End-to-end test of the core loop. Run against a running app:
-//   npm run seed && npm run build && npm start   (in one terminal)
-//   BASE_URL=http://localhost:3000 npm run test:e2e
+// End-to-end tests for the Chi-init testing scenarios.
+// Run against a built app:  npm run build && npm run preview -- --port 4173
+//                           BASE_URL=http://localhost:4173 npm run test:e2e
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 
-const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+const BASE = process.env.BASE_URL ?? "http://localhost:4173";
 const results = [];
-
 async function step(name, fn) {
-  try {
-    await fn();
-    results.push(["PASS", name]);
-  } catch (err) {
-    results.push(["FAIL", name, err.message.split("\n")[0]]);
-  }
-}
-
-async function login(page, email) {
-  await page.goto(`${BASE}/login`);
-  await page.fill('input[name="email"]', email);
-  await page.fill('input[name="password"]', "chicago");
-  await page.click('form:has(input[name="password"][type="password"]) button');
+  try { await fn(); results.push(["PASS", name]); }
+  catch (err) { results.push(["FAIL", name, err.message.split("\n")[0]]); }
 }
 
 (async () => {
   const browser = await chromium.launch();
-  const local = await (await browser.newContext()).newPage();
-  const owner = await (await browser.newContext()).newPage();
-  const host = await (await browser.newContext()).newPage();
-  const eventTitle = `E2E Community Night ${Date.now()}`;
-  const dealTitle = `E2E half-price muffins ${Date.now()}`;
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+  await page.clock.install();
+  const signInAs = async (id) => {
+    if (await page.getByRole("button", { name: "Switch" }).isVisible()) await page.getByRole("button", { name: "Switch" }).click();
+    await page.getByTestId(`persona-${id}`).click();
+  };
+  const tag = Date.now().toString(36);
 
-  await step("Logged-out visitor is sent to login", async () => {
-    await local.goto(BASE);
-    assert.match(local.url(), /\/login/);
+  await page.goto(BASE);
+
+  await step("Resident signs in and sees the dashboard", async () => {
+    await signInAs("resident");
+    await page.getByRole("heading", { name: "What are you looking for today?" }).waitFor();
+    assert.match(await page.getByTestId("signed-in-as").innerText(), /Resident/);
   });
 
-  await step("Wrong password shows an error", async () => {
-    await local.fill('input[name="email"]', "local@chi-init.demo");
-    await local.fill('input[name="password"]', "nope");
-    await local.click('form:has(input[name="password"][type="password"]) button');
-    await local.getByRole("alert").waitFor();
+  await step("Resident sees events around them", async () => {
+    assert.ok((await page.getByTestId("overview-events").getByTestId("event").count()) > 0);
   });
 
-  await step("Local logs in and lands on Around me", async () => {
-    await login(local, "local@chi-init.demo");
-    await local.waitForURL(`${BASE}/`);
-    await local.getByRole("heading", { name: "Logan Square" }).waitFor();
+  await step("Resident sees what's for sale (deals and happy hours)", async () => {
+    const n = await page.getByTestId("overview-deals").locator("[data-testid=deal], [data-testid=happy-today]").count();
+    assert.ok(n > 0);
   });
 
-  await step("Local sees events around them", async () => {
-    const n = await local.locator('[data-testid="events"] li').count();
-    assert.ok(n > 0, "no events listed");
+  await step("Neighborhood filter narrows events", async () => {
+    await page.getByTestId("tile-events").click();
+    const all = await page.getByTestId("event").count();
+    await page.getByLabel("Neighborhood").selectOption("Pilsen");
+    const pilsen = await page.getByTestId("event").count();
+    assert.ok(pilsen > 0 && pilsen < all, `all=${all} pilsen=${pilsen}`);
+    await page.getByLabel("Neighborhood").selectOption("All");
   });
 
-  await step("Local sees deals (what's for sale)", async () => {
-    const n = await local.locator('[data-testid="deals"] li').count();
-    assert.ok(n > 0, "no deals listed");
+  await step("Business owner claims a profile", async () => {
+    await signInAs("owner");
+    await page.getByLabel("Search businesses").fill("Gaslight");
+    await page.getByRole("button", { name: "Claim Gaslight Coffee Roasters" }).click();
+    assert.equal(await page.getByTestId("my-business").innerText(), "Gaslight Coffee Roasters");
   });
 
-  await step("Local sees live seat availability", async () => {
-    await local.locator('[data-testid="seats"]').getByText("Luna Cafe").waitFor();
+  await step("Owner boosts foot traffic: live seats and a deal", async () => {
+    await page.getByRole("button", { name: "Save max" }).click();
+    await page.getByRole("button", { name: "Seats -5" }).click();
+    assert.match(await page.getByTestId("open-seats").innerText(), /^25/);
+    await page.getByLabel("Deal").first().fill(`E2E 2-for-1 pastries ${tag}`);
+    await page.getByRole("button", { name: "Post deal" }).click();
+    await page.getByText(`E2E 2-for-1 pastries ${tag}`).waitFor();
   });
 
-  await step("Switching neighborhood changes the feed", async () => {
-    await local.getByRole("link", { name: "Pilsen" }).click();
-    await local.getByRole("heading", { name: "Pilsen" }).waitFor();
-    await local.locator('[data-testid="events"]').getByText("Screen Printing Workshop").waitFor();
+  await step("Resident sees the owner's new deal", async () => {
+    await signInAs("resident");
+    await page.getByTestId("tile-deals").click();
+    await page.getByTestId("deals-list").getByText(`E2E 2-for-1 pastries ${tag}`).waitFor();
   });
 
-  await step("Owner updates live seats in the portal", async () => {
-    await login(owner, "owner@chi-init.demo");
-    await owner.waitForURL(`${BASE}/portal`);
-    const before = Number((await owner.getByTestId("open-seats").innerText()).split("/")[0].trim());
-    await owner.getByRole("button", { name: "Seats −1" }).click();
-    await owner.waitForFunction(
-      (b) => Number(document.querySelector('[data-testid="open-seats"]').innerText.split("/")[0].trim()) === b - 1,
-      before,
-    );
+  await step("Third-space seeker filters for wifi, outlets and quiet", async () => {
+    await signInAs("seeker");
+    await page.getByTestId("space").first().waitFor();
+    const before = await page.getByTestId("space").count();
+    for (const f of ["Wifi", "Outlets", "Quiet"]) await page.getByRole("group", { name: "Filters" }).getByText(f, { exact: true }).click();
+    const cards = page.getByTestId("space");
+    const n = await cards.count();
+    assert.ok(n > 0 && n < before, `before=${before} after=${n}`);
+    for (let i = 0; i < n; i++) {
+      const t = await cards.nth(i).innerText();
+      assert.ok(/Wifi/.test(t) && /Outlets/.test(t) && /Quiet/.test(t), `card ${i} missing an amenity`);
+    }
   });
 
-  await step("Owner posts a deal and the local sees it", async () => {
-    await owner.fill('input[name="title"]', dealTitle);
-    await owner.getByRole("button", { name: "Post deal" }).click();
-    await owner.getByText(dealTitle).waitFor();
-    await local.goto(`${BASE}/?n=logan-square`);
-    await local.locator('[data-testid="deals"]').getByText(dealTitle).waitFor();
+  await step("Seeker sees the claimed cafe's live seats", async () => {
+    await page.getByRole("group", { name: "Filters" }).getByText("Seats open now").click();
+    for (const f of ["Outlets", "Quiet"]) await page.getByRole("group", { name: "Filters" }).getByText(f, { exact: true }).click();
+    await page.getByTestId("spaces-list").getByText("Gaslight Coffee Roasters").waitFor();
   });
 
-  await step("Owner can claim an unclaimed business", async () => {
-    await owner.goto(`${BASE}/business/b-division`);
-    await owner.getByRole("button", { name: "Claim this business" }).click();
-    await owner.waitForURL(`${BASE}/portal`);
-    await owner.getByRole("heading", { name: "Division St Bakery" }).waitFor();
+  await step("Venue owner lists a space for rent", async () => {
+    await signInAs("venue");
+    await page.getByLabel("Space name").fill(`E2E Loft ${tag}`);
+    await page.getByLabel("Type of space").fill("Open loft");
+    await page.getByLabel("Capacity").fill("80");
+    await page.getByRole("button", { name: "List my space" }).click();
+    await page.getByTestId("my-spaces").getByText(`E2E Loft ${tag}`).waitFor();
   });
 
-  await step("Host publishes an event and the local sees it", async () => {
-    await login(host, "host@chi-init.demo");
-    await host.waitForURL(`${BASE}/host`);
-    const d = new Date(Date.now() + 2 * 86400000);
-    const date = d.toISOString().slice(0, 10);
-    await host.fill('input[name="title"]', eventTitle);
-    await host.selectOption('select[name="businessId"]', "b-workshop");
-    await host.fill('input[name="date"]', date);
-    await host.fill('input[name="time"]', "18:30");
-    await host.getByRole("button", { name: "Publish event" }).click();
-    await host.getByRole("status").waitFor();
-    await local.goto(`${BASE}/?n=wicker-park`);
-    await local.locator('[data-testid="events"]').getByText(eventTitle).waitFor();
+  await step("Organizer requests the venue", async () => {
+    await signInAs("organizer");
+    await page.getByTestId("tile-venues").click();
+    const card = page.getByTestId("venue").filter({ hasText: `E2E Loft ${tag}` });
+    await card.getByRole("button", { name: "Request to book" }).click();
+    await card.getByPlaceholder("Event name").fill("E2E Maker Night");
+    await card.locator('input[name="date"]').fill("2027-01-08");
+    await card.getByRole("button", { name: "Send request" }).click();
+    await page.getByRole("status").waitFor();
   });
 
-  await step("Local cannot open the partner portal", async () => {
-    await local.goto(`${BASE}/portal`);
-    assert.equal(local.url(), `${BASE}/`);
+  await step("Organizer hosts an event at that venue", async () => {
+    await page.goto(`${BASE}/#host`);
+    await page.getByLabel("Event title").fill(`E2E Maker Night ${tag}`);
+    await page.getByLabel("Where").selectOption({ label: `E2E Loft ${tag} · Logan Square` });
+    const d = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+    await page.getByLabel("Date").fill(d);
+    await page.getByLabel("Start time").fill("18:30");
+    await page.getByRole("button", { name: "Publish event" }).click();
+    await page.getByRole("status").waitFor();
   });
 
-  await local.goto(`${BASE}/?n=logan-square`);
-  await local.screenshot({ path: process.env.SCREENSHOT ?? "e2e-around-me.png", fullPage: true });
+  await step("Venue owner sees the booking request", async () => {
+    await signInAs("venue");
+    await page.getByTestId("requests").getByText("E2E Maker Night").waitFor();
+  });
+
+  await step("Resident sees the organizer's event", async () => {
+    await signInAs("resident");
+    await page.getByTestId("tile-events").click();
+    await page.getByTestId("events-list").getByText(`E2E Maker Night ${tag}`).waitFor();
+  });
+
+  await step("System: an expired promotion is removed immediately", async () => {
+    await signInAs("owner");
+    await page.getByLabel("Deal").first().fill(`E2E flash sale ${tag}`);
+    await page.getByLabel("Runs for").selectOption("1");
+    await page.getByRole("button", { name: "Post deal" }).click();
+    await signInAs("resident");
+    await page.getByTestId("tile-deals").click();
+    await page.getByTestId("deals-list").getByText(`E2E flash sale ${tag}`).waitFor();
+    await page.clock.fastForward("01:02");
+    await page.getByText(`E2E flash sale ${tag}`).waitFor({ state: "detached", timeout: 3000 });
+    const stored = await page.evaluate(() => localStorage.getItem("chi-init:v1"));
+    assert.ok(!stored.includes(`E2E flash sale ${tag}`), "expired deal still in storage");
+  });
+
+  await page.goto(`${BASE}/#overview`);
+  await page.screenshot({ path: process.env.SCREENSHOT ?? "e2e-dashboard.png", fullPage: false });
   await browser.close();
-
-  for (const [s, name, msg] of results) console.log(`${s}  ${name}${msg ? `  (${msg})` : ""}`);
+  for (const [s, n, m] of results) console.log(`${s}  ${n}${m ? `  (${m})` : ""}`);
   const failed = results.filter((r) => r[0] === "FAIL").length;
   console.log(`\n${results.length - failed}/${results.length} passed`);
   process.exit(failed ? 1 : 0);
