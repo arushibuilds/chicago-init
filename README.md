@@ -4,6 +4,8 @@
 
 A neighborhood dashboard that opens with one question: *what are you looking for today?* Events, deals, happy hours, third spaces with live seats, venues for rent and the people organizing things, all in one place.
 
+**Program finder demo (live):** https://chicago-init.netlify.app/programs/
+
 ## Problems
 
 | Who | Problem |
@@ -89,7 +91,7 @@ BASE_URL=http://localhost:4173 npm run test:e2e
 
 `netlify.toml` builds with `npm run build` and publishes `dist`. Set **`TAVILY_API_KEY`** in Netlify environment variables so the Entity lookup works.
 
-The program finder demo is a static page in `public/programs/index.html`. It deploys with the dashboard and is served at `/programs/` (locally, after `npm run build && npm run preview`).
+The program finder demo is a static page in `public/programs/index.html`. It deploys with the dashboard and is served at https://chicago-init.netlify.app/programs/. Locally, open `/programs/` after `npm run build && npm run preview`.
 
 ## Prototype limits
 
