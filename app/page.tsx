@@ -35,6 +35,15 @@ export default async function AroundMe({ searchParams }: { searchParams: Promise
           </nav>
         </div>
 
+        <Link
+          href={`/discover?n=${hood === "all" ? user.homeNeighborhood : hood}`}
+          className="block rounded-lg border border-chi-sky bg-sky-50 p-4 hover:bg-sky-100"
+          data-testid="discover-link"
+        >
+          <span className="font-semibold text-chi-navy">Live from the web →</span>{" "}
+          <span className="text-sm text-zinc-600">Real events, pop-ups and happy hours in {hoodName}, found by Tavily and checked by Claude.</span>
+        </Link>
+
         <div className="grid gap-8 lg:grid-cols-2">
           <Section title="Events" count={feed.events.length} id="events">
             {feed.events.length === 0 ? (

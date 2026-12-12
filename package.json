@@ -8,10 +8,14 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "node scripts/seed.mjs",
-    "test:e2e": "node tests/e2e.cjs"
+    "test:e2e": "node tests/e2e.cjs",
+    "test:web": "node --no-warnings scripts/test-web-offline.mjs",
+    "test:web:live": "node --no-warnings --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/test-web.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@netlify/blobs": "^11.1.13",
+    "@tavily/core": "^1.1.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
