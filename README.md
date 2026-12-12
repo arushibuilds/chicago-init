@@ -18,6 +18,8 @@ Small businesses in Chicago have unused capacity: empty seats, quiet hours and e
 
 ## Features
 
+See [docs/MVP.md](docs/MVP.md) for MVP scope and tech plan.
+
 ### 1. Chicago Business Partner Portal
 - Pre-built profile for each business, which the owner can claim
 - Owner manages listing details, hours and offers
