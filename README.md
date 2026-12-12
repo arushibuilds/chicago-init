@@ -47,15 +47,31 @@ All six are covered by `tests/e2e.cjs` (15 checks, all passing).
 - **Research:** seed data (events, promotions, organizers, community groups, places) for Logan Square, Wicker Park and Pilsen comes from Tavily research runs, imported with `npm run import-research -- <events.json> <places.json>`.
 - **Entity:** "Build my profile from the web" in the partner portal calls `/api/entity`, a Netlify Function that uses Tavily search to draft a business profile (summary, address, website, sources).
 
-## Run it
+## Run it on localhost
+
+```bash
+git clone https://github.com/arushibuilds/chicago-init.git && cd chicago-init
+```
+
+```bash
+git checkout claude/netlify-app-1797102814582
+```
 
 ```bash
 npm install
 ```
 
+For "Build my profile from the web", put your Tavily key in `.env.local` (git-ignored, never committed):
+
+```bash
+echo "TAVILY_API_KEY=your-key-here" > .env.local
+```
+
 ```bash
 npm run dev
 ```
+
+Open http://localhost:5173. `npm run dev` also serves `/api/entity`, so the Tavily lookup works locally without Netlify.
 
 Tests (build, serve, then run):
 

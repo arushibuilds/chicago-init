@@ -39,11 +39,19 @@ export default async (req: Request) => {
 
   return json({
     name,
-    summary: (data.answer ?? results[0]?.content ?? "").trim().slice(0, 600),
+    summary: trimToSentence((data.answer ?? results[0]?.content ?? "").trim(), 600),
     address: text.match(ADDRESS)?.[0]?.trim() ?? "",
     website: official?.url ?? "",
     sources: results.map((r) => ({ title: r.title, url: r.url })),
   });
 };
+
+// Cut at the last full sentence that fits, so drafts never end mid-word.
+function trimToSentence(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  return end > max / 2 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(" "))}...`;
+}
 
 export const config = { path: "/api/entity" };
