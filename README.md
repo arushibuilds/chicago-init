@@ -54,10 +54,6 @@ git clone https://github.com/arushibuilds/chicago-init.git && cd chicago-init
 ```
 
 ```bash
-git checkout claude/netlify-app-1797102814582
-```
-
-```bash
 npm install
 ```
 
@@ -73,7 +69,13 @@ npm run dev
 
 Open http://localhost:5173. `npm run dev` also serves `/api/entity`, so the Tavily lookup works locally without Netlify.
 
-Tests (build, serve, then run):
+Tests use Playwright. Install its browser once:
+
+```bash
+npx playwright install chromium
+```
+
+Then build, serve and run:
 
 ```bash
 npm run build && npm run preview -- --port 4173
