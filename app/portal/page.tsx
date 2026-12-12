@@ -11,7 +11,7 @@ const btn = "rounded border border-zinc-300 bg-white px-3 py-2 text-sm font-semi
 
 export default async function PortalPage() {
   const user = await requireUser(["owner"]);
-  const db = readDb();
+  const db = await readDb();
   const mine = db.businesses.filter((b) => user.businessIds.includes(b.id));
   const unclaimed = db.businesses.filter((b) => !b.claimedBy);
 

@@ -10,7 +10,7 @@ import { dayNames, formatTime, formatWhen, minutesAgo } from "@/lib/time";
 export default async function BusinessPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   const { id } = await params;
-  const db = readDb();
+  const db = await readDb();
   const b = db.businesses.find((x) => x.id === id);
   if (!b) notFound();
 

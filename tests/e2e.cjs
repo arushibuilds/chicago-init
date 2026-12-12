@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script that uses the preinstalled Playwright */
 // End-to-end test of the core loop. Run against a running app:
 //   npm run seed && npm run build && npm start   (in one terminal)
 //   BASE_URL=http://localhost:3000 npm run test:e2e
