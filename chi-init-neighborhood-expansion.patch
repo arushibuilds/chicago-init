@@ -1,0 +1,456 @@
+diff --git a/README.md b/README.md
+index f362525..6685466 100644
+--- a/README.md
++++ b/README.md
+@@ -33,7 +33,7 @@ Residents, business owners, third-space seekers, venue owners, event hosts and o
+ 
+ ## Testing scenarios
+ 
+-All six are covered by `tests/e2e.cjs` (15 checks, all passing).
++All six are covered by `tests/e2e.cjs`. The neighborhood catalog, seed coverage, browser-data migration and entity API are also covered by `npm run test:neighborhoods`.
+ 
+ | Persona | Scenario |
+ | --- | --- |
+@@ -44,6 +44,14 @@ All six are covered by `tests/e2e.cjs` (15 checks, all passing).
+ | Organizer | Requests a venue and hosts an event |
+ | System | An expired promotion is removed immediately |
+ 
++## Chi-init neighborhood expansion
++
++Chi-init supports 15 Chicago neighborhoods: Logan Square, Wicker Park, Pilsen, Hyde Park, Bronzeville, Chinatown, Little Village, Andersonville, Uptown, Rogers Park, Albany Park, West Loop, Lincoln Park, South Shore and Austin.
++
++The original Tavily data is preserved. The 12 added neighborhoods each have an initial source-linked business profile in `src/data/neighborhood-expansion.json` (researched December 17, 2026). This separate seed file survives future Tavily imports. Returning browser sessions receive missing expansion profiles without losing their saved claims or events. New profiles have no claimed seats, unverified amenities, dated events or active promotions invented for them.
++
++To extend the catalog, update `src/neighborhoods.ts`, add sourced listings and run `npm run test:neighborhoods` and the browser tests. Confirm current hours and offers with the business before adding time-sensitive data.
++
+ ## Tavily
+ 
+ - **Research:** seed data (events, promotions, organizers, community groups, places) for Logan Square, Wicker Park and Pilsen comes from Tavily research runs, imported with `npm run import-research -- <events.json> <places.json>`.
+diff --git a/netlify/functions/entity.mts b/netlify/functions/entity.mts
+index cd2d97d..ca81143 100644
+--- a/netlify/functions/entity.mts
++++ b/netlify/functions/entity.mts
+@@ -2,7 +2,7 @@
+ // GET /api/entity?name=Gaslight%20Coffee%20Roasters&neighborhood=Logan%20Square
+ // Needs TAVILY_API_KEY in the Netlify site's environment variables.
+ 
+-const NEIGHBORHOODS = ["Logan Square", "Wicker Park", "Pilsen"];
++import { isNeighborhood } from "../../src/neighborhoods.ts";
+ const ADDRESS = /\b\d{2,5}\s+(?:[NSEW]\.?\s+)?[A-Z][A-Za-z0-9.' ]{1,40}?\s(?:Ave(?:nue)?|St(?:reet)?|Blvd|Boulevard|Rd|Road|Dr(?:ive)?|Pl(?:ace)?|Ct|Court|Pkwy|Parkway)\.?(?:,?\s*Chicago(?:,?\s*IL)?(?:,?\s*\d{5})?)?/;
+ 
+ const json = (body: unknown, status = 200) =>
+@@ -13,7 +13,7 @@ export default async (req: Request) => {
+   const name = (url.searchParams.get("name") ?? "").trim().slice(0, 80);
+   const neighborhood = url.searchParams.get("neighborhood") ?? "";
+   if (name.length < 2) return json({ error: "Enter a business name first." }, 400);
+-  if (!NEIGHBORHOODS.includes(neighborhood)) return json({ error: "Unknown neighborhood." }, 400);
++  if (!isNeighborhood(neighborhood)) return json({ error: "Unknown neighborhood." }, 400);
+ 
+   const key = process.env.TAVILY_API_KEY;
+   if (!key) return json({ error: "Web profiles are not set up yet: add TAVILY_API_KEY in Netlify." }, 503);
+diff --git a/package.json b/package.json
+index db972c1..8177ad7 100644
+--- a/package.json
++++ b/package.json
+@@ -9,6 +9,7 @@
+     "lint": "oxlint",
+     "preview": "vite preview",
+     "test:e2e": "node tests/e2e.cjs",
++    "test:neighborhoods": "node --test tests/neighborhoods.test.mjs",
+     "import-research": "node scripts/import-research.mjs"
+   },
+   "dependencies": {
+diff --git a/src/data/initial.ts b/src/data/initial.ts
+index 859fa68..b10bed1 100644
+--- a/src/data/initial.ts
++++ b/src/data/initial.ts
+@@ -1,4 +1,5 @@
+ import research from "./research.json";
++import expansion from "./neighborhood-expansion.json";
+ import { chicagoToUtc } from "../time";
+ import { NEIGHBORHOODS, type Business, type ChiEvent, type Deal, type HappyHour, type Neighborhood, type Organizer, type State } from "../types";
+ 
+@@ -23,6 +24,7 @@ type Research = {
+ };
+ 
+ const R = research as Research;
++const EXPANSION: Research["businesses"] = expansion.businesses;
+ const DAY_INDEX: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+ 
+ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
+@@ -66,7 +68,7 @@ export function initialState(): State {
+     return merged;
+   };
+ 
+-  for (const b of R.businesses) {
++  for (const b of [...R.businesses, ...EXPANSION]) {
+     upsert(b.name, b.neighborhood, {
+       address: b.address, category: b.category, description: b.description, website: b.website, hours: b.hours, sourceUrl: b.sourceUrl,
+       amenities: { wifi: !!b.amenities?.wifi, outlets: !!b.amenities?.outlets, quiet: !!b.amenities?.quiet },
+diff --git a/src/data/merge-expansion.ts b/src/data/merge-expansion.ts
+new file mode 100644
+index 0000000..d0c200b
+--- /dev/null
++++ b/src/data/merge-expansion.ts
+@@ -0,0 +1,18 @@
++import { isExpansionNeighborhood } from "../neighborhoods";
++import type { State } from "../types";
++
++const listingKey = (name: string, neighborhood: string) => `${neighborhood}:${name.trim().toLowerCase()}`;
++
++/** Add new seed profiles without overwriting claims, live seats or app-created records. */
++export function mergeExpansionBusinesses(saved: State, seed: State): State {
++  const ids = new Set(saved.businesses.map((b) => b.id));
++  const names = new Set(saved.businesses.map((b) => listingKey(b.name, b.neighborhood)));
++  const additions = seed.businesses.filter((b) =>
++    isExpansionNeighborhood(b.neighborhood) && !ids.has(b.id) && !names.has(listingKey(b.name, b.neighborhood)),
++  );
++  if (!additions.length) return saved;
++  return {
++    ...saved,
++    businesses: [...saved.businesses, ...additions].sort((a, b) => a.name.localeCompare(b.name)),
++  };
++}
+diff --git a/src/data/neighborhood-expansion.json b/src/data/neighborhood-expansion.json
+new file mode 100644
+index 0000000..8f9fbc9
+--- /dev/null
++++ b/src/data/neighborhood-expansion.json
+@@ -0,0 +1,113 @@
++{
++  "checkedOn": "2026-12-17",
++  "businesses": [
++    {
++      "neighborhood": "Hyde Park",
++      "name": "Seminary Co-op Bookstore",
++      "address": "5751 S Woodlawn Ave, Chicago, IL 60637",
++      "category": "bookstore",
++      "description": "Independent neighborhood bookstore offering a wide selection of books.",
++      "website": "https://www.semcoop.com/",
++      "sourceUrl": "https://www.discoverhydepark.com/retail-shopping/seminary-co-op-bookstores"
++    },
++    {
++      "neighborhood": "Bronzeville",
++      "name": "Sip & Savor - Bronzeville",
++      "address": "528 E 43rd St, Chicago, IL 60653",
++      "category": "cafe",
++      "description": "Neighborhood coffee shop serving espresso drinks, tea and sandwiches.",
++      "website": "https://www.sipandsavorchicago.com/location-bronzeville",
++      "sourceUrl": "https://www.sipandsavorchicago.com/location-bronzeville"
++    },
++    {
++      "neighborhood": "Chinatown",
++      "name": "Hello Jasmine - Chinatown",
++      "address": "2026 S Clark St, Unit C, Chicago, IL 60616",
++      "category": "tea cafe",
++      "description": "Taiwanese tea shop serving boba and food.",
++      "website": "https://www.hellojasmineus.com/locations/chinatown",
++      "sourceUrl": "https://www.hellojasmineus.com/locations/chinatown"
++    },
++    {
++      "neighborhood": "Little Village",
++      "name": "La Catedral Cafe & Restaurant",
++      "address": "2500 S Christiana Ave, Chicago, IL 60623",
++      "category": "cafe",
++      "description": "Mexican breakfast and brunch spot with a private events offering.",
++      "website": "https://www.lacatedralcafe.com/little-village",
++      "sourceUrl": "https://www.lacatedralcafe.com/little-village"
++    },
++    {
++      "neighborhood": "Andersonville",
++      "name": "Women & Children First",
++      "address": "5233 N Clark St, Chicago, IL 60640",
++      "category": "bookstore",
++      "description": "Independent bookstore hosting readings, book groups and community conversations.",
++      "website": "https://womenandchildrenfirst.com/",
++      "sourceUrl": "https://womenandchildrenfirst.com/about-us"
++    },
++    {
++      "neighborhood": "Uptown",
++      "name": "First Sip Cafe",
++      "address": "1057 W Argyle St, Chicago, IL 60640",
++      "category": "cafe",
++      "description": "Local cafe on Argyle Street.",
++      "website": "https://my-site-102727-105770.square.site/",
++      "sourceUrl": "https://my-site-102727-105770.square.site/"
++    },
++    {
++      "neighborhood": "Rogers Park",
++      "name": "The Common Cup",
++      "address": "1501 W Morse Ave, Chicago, IL 60626",
++      "category": "cafe",
++      "description": "Community-oriented coffee shop serving drinks and food.",
++      "website": "https://www.thecommoncupchi.com/",
++      "sourceUrl": "https://www.thecommoncupchi.com/"
++    },
++    {
++      "neighborhood": "Albany Park",
++      "name": "Khepri Kitchen + Coffee",
++      "address": "4650 N Kedzie Ave, Chicago, IL 60625",
++      "category": "cafe",
++      "description": "Neighborhood coffee and kitchen spot.",
++      "website": "https://kheprikitchen.com/contact",
++      "sourceUrl": "https://kheprikitchen.com/contact"
++    },
++    {
++      "neighborhood": "West Loop",
++      "name": "Sawada Coffee",
++      "address": "112 N Green St, Chicago, IL 60607",
++      "category": "cafe",
++      "description": "Coffee bar serving espresso, matcha drinks and pastries.",
++      "website": "https://www.sawadacoffee.com/chi/about",
++      "sourceUrl": "https://www.sawadacoffee.com/chi/about"
++    },
++    {
++      "neighborhood": "Lincoln Park",
++      "name": "Floriole Cafe & Bakery",
++      "address": "1220 W Webster Ave, Chicago, IL 60614",
++      "category": "cafe",
++      "description": "Local cafe and bakery offering breads, pastries and lunch dishes.",
++      "website": "https://www.floriole.com/",
++      "sourceUrl": "https://www.floriole.com/about"
++    },
++    {
++      "neighborhood": "South Shore",
++      "name": "The Brew",
++      "address": "7101 S Yates Blvd, Chicago, IL 60649",
++      "category": "cafe",
++      "description": "Neighborhood cafe focused on community gathering and creative exchange.",
++      "website": "https://www.itsthebrew.com/landing",
++      "sourceUrl": "https://www.itsthebrew.com/landing"
++    },
++    {
++      "neighborhood": "Austin",
++      "name": "Momentum Coffee - Austin",
++      "address": "5100 W Harrison St, Chicago, IL 60644",
++      "category": "cafe",
++      "description": "Coffee shop inside the BUILD Youth and Community Center, open to the public.",
++      "website": "https://momentumcoffee.org/page/faq",
++      "sourceUrl": "https://momentumcoffee.org/page/faq"
++    }
++  ]
++}
+diff --git a/src/neighborhoods.ts b/src/neighborhoods.ts
+new file mode 100644
+index 0000000..00455c4
+--- /dev/null
++++ b/src/neighborhoods.ts
+@@ -0,0 +1,19 @@
++/** The shared neighborhood catalog for the dashboard and the entity API. */
++export const ORIGINAL_NEIGHBORHOODS = ["Logan Square", "Wicker Park", "Pilsen"] as const;
++
++export const EXPANSION_NEIGHBORHOODS = [
++  "Hyde Park", "Bronzeville", "Chinatown", "Little Village",
++  "Andersonville", "Uptown", "Rogers Park", "Albany Park",
++  "West Loop", "Lincoln Park", "South Shore", "Austin",
++] as const;
++
++export const NEIGHBORHOODS = [...ORIGINAL_NEIGHBORHOODS, ...EXPANSION_NEIGHBORHOODS] as const;
++export type Neighborhood = (typeof NEIGHBORHOODS)[number];
++
++export function isNeighborhood(value: string): value is Neighborhood {
++  return NEIGHBORHOODS.some((name) => name === value);
++}
++
++export function isExpansionNeighborhood(value: string): boolean {
++  return EXPANSION_NEIGHBORHOODS.some((name) => name === value);
++}
+diff --git a/src/store.ts b/src/store.ts
+index 32547e5..d295210 100644
+--- a/src/store.ts
++++ b/src/store.ts
+@@ -1,5 +1,6 @@
+ import { useEffect, useState, useSyncExternalStore } from "react";
+ import { initialState } from "./data/initial";
++import { mergeExpansionBusinesses } from "./data/merge-expansion";
+ import { chicagoClock, toMinutes } from "./time";
+ import type { Business, State } from "./types";
+ 
+@@ -18,7 +19,7 @@ function load(): State {
+     const raw = localStorage.getItem(KEY);
+     if (raw) {
+       const saved = JSON.parse(raw) as State;
+-      if (saved.version === VERSION) return removeExpired(saved, new Date());
++      if (saved.version === VERSION) return removeExpired(mergeExpansionBusinesses(saved, initialState()), new Date());
+     }
+   } catch {
+     // corrupted or unavailable storage: start fresh
+diff --git a/src/types.ts b/src/types.ts
+index 6afc9ae..d42131d 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -1,7 +1,7 @@
+ export type PersonaId = "resident" | "owner" | "seeker" | "venue" | "organizer";
+ 
+-export type Neighborhood = "Logan Square" | "Wicker Park" | "Pilsen";
+-export const NEIGHBORHOODS: Neighborhood[] = ["Logan Square", "Wicker Park", "Pilsen"];
++import type { Neighborhood } from "./neighborhoods";
++export { NEIGHBORHOODS, type Neighborhood } from "./neighborhoods";
+ 
+ /** Where a record came from: Tavily web research, a Tavily entity profile, or someone using the app. */
+ export type Source = "web" | "tavily-entity" | "app";
+diff --git a/tests/e2e.cjs b/tests/e2e.cjs
+index 5e44cc4..38ce488 100644
+--- a/tests/e2e.cjs
++++ b/tests/e2e.cjs
+@@ -12,7 +12,8 @@ async function step(name, fn) {
+ }
+ 
+ (async () => {
+-  const browser = await chromium.launch();
++  const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
++    ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
+   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+   await page.clock.install();
+   const signInAs = async (id) => {
+@@ -47,6 +48,22 @@ async function step(name, fn) {
+     await page.getByLabel("Neighborhood").selectOption("All");
+   });
+ 
++  await step("All 15 neighborhoods are selectable and every new filter has a place", async () => {
++    await page.getByTestId("tile-spaces").click();
++    const neighborhood = page.getByLabel("Neighborhood", { exact: true });
++    assert.equal(await neighborhood.locator("option").count(), 16); // 15 plus All
++    for (const name of [
++      "Hyde Park", "Bronzeville", "Chinatown", "Little Village", "Andersonville", "Uptown",
++      "Rogers Park", "Albany Park", "West Loop", "Lincoln Park", "South Shore", "Austin",
++    ]) {
++      await neighborhood.selectOption(name);
++      const cards = page.getByTestId("space");
++      assert.ok(await cards.count() > 0, name);
++      for (const card of await cards.all()) assert.ok((await card.innerText()).includes(name), name);
++    }
++    await neighborhood.selectOption("All");
++  });
++
+   await step("Business owner claims a profile", async () => {
+     await signInAs("owner");
+     await page.getByLabel("Search businesses").fill("Gaslight");
+@@ -94,6 +111,7 @@ async function step(name, fn) {
+     await page.getByLabel("Space name").fill(`E2E Loft ${tag}`);
+     await page.getByLabel("Type of space").fill("Open loft");
+     await page.getByLabel("Capacity").fill("80");
++    await page.locator('select[name="neighborhood"]').selectOption("Hyde Park");
+     await page.getByRole("button", { name: "List my space" }).click();
+     await page.getByTestId("my-spaces").getByText(`E2E Loft ${tag}`).waitFor();
+   });
+@@ -112,7 +130,7 @@ async function step(name, fn) {
+   await step("Organizer hosts an event at that venue", async () => {
+     await page.goto(`${BASE}/#host`);
+     await page.getByLabel("Event title").fill(`E2E Maker Night ${tag}`);
+-    await page.getByLabel("Where").selectOption({ label: `E2E Loft ${tag} · Logan Square` });
++    await page.getByLabel("Where").selectOption({ label: `E2E Loft ${tag} · Hyde Park` });
+     const d = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+     await page.getByLabel("Date").fill(d);
+     await page.getByLabel("Start time").fill("18:30");
+@@ -128,7 +146,11 @@ async function step(name, fn) {
+   await step("Resident sees the organizer's event", async () => {
+     await signInAs("resident");
+     await page.getByTestId("tile-events").click();
++    await page.getByLabel("Neighborhood", { exact: true }).selectOption("Hyde Park");
+     await page.getByTestId("events-list").getByText(`E2E Maker Night ${tag}`).waitFor();
++    await page.getByLabel("Neighborhood", { exact: true }).selectOption("Pilsen");
++    assert.equal(await page.getByTestId("events-list").getByText(`E2E Maker Night ${tag}`).count(), 0);
++    await page.getByLabel("Neighborhood", { exact: true }).selectOption("All");
+   });
+ 
+   await step("System: an expired promotion is removed immediately", async () => {
+diff --git a/tests/neighborhoods.test.mjs b/tests/neighborhoods.test.mjs
+new file mode 100644
+index 0000000..e001166
+--- /dev/null
++++ b/tests/neighborhoods.test.mjs
+@@ -0,0 +1,93 @@
++// Unit/integration tests for the shared catalog, seed data, migration and entity API.
++// Run with npm run test:neighborhoods.
++import assert from "node:assert/strict";
++import { after, before, test } from "node:test";
++import { createServer } from "vite";
++
++let server, catalog, initialState, mergeExpansionBusinesses, entity;
++before(async () => {
++  server = await createServer({ configFile: false, server: { middlewareMode: true }, appType: "custom" });
++  catalog = await server.ssrLoadModule("/src/neighborhoods.ts");
++  ({ initialState } = await server.ssrLoadModule("/src/data/initial.ts"));
++  ({ mergeExpansionBusinesses } = await server.ssrLoadModule("/src/data/merge-expansion.ts"));
++  ({ default: entity } = await server.ssrLoadModule("/netlify/functions/entity.mts"));
++});
++after(async () => { await server?.close(); });
++
++test("15 unique neighborhoods including all original and expanded names", () => {
++  assert.deepEqual([...catalog.NEIGHBORHOODS], [
++    "Logan Square", "Wicker Park", "Pilsen", "Hyde Park", "Bronzeville",
++    "Chinatown", "Little Village", "Andersonville", "Uptown", "Rogers Park",
++    "Albany Park", "West Loop", "Lincoln Park", "South Shore", "Austin",
++  ]);
++  assert.equal(new Set(catalog.NEIGHBORHOODS).size, 15);
++});
++
++test("every added neighborhood has a source-linked place without made-up seat counts", () => {
++  const state = initialState();
++  for (const name of catalog.EXPANSION_NEIGHBORHOODS) {
++    const matches = state.businesses.filter((b) => b.neighborhood === name);
++    assert.ok(matches.length > 0, name);
++    for (const b of matches) {
++      assert.match(b.sourceUrl, /^https:\/\//);
++      assert.ok(b.address.includes("Chicago"));
++      assert.equal(b.source, "web");
++      assert.equal(b.openSeats, null);
++      assert.equal(b.maxOccupancy, null);
++      assert.equal(b.claimedBy, null);
++    }
++  }
++  assert.ok(state.businesses.some((b) => b.neighborhood === "Pilsen"));
++  assert.ok(state.events.some((e) => e.neighborhood === "Logan Square"));
++});
++
++test("existing browser data gets expansion profiles without overwriting saved records", () => {
++  const seed = initialState();
++  const saved = {
++    ...seed,
++    persona: "owner",
++    neighborhood: "Pilsen",
++    businesses: seed.businesses.filter((b) => !catalog.isExpansionNeighborhood(b.neighborhood)),
++  };
++  saved.businesses[0] = { ...saved.businesses[0], claimedBy: "owner", openSeats: 4 };
++  const updated = mergeExpansionBusinesses(saved, seed);
++  assert.equal(updated.businesses.length, seed.businesses.length);
++  assert.deepEqual(updated.businesses.find((b) => b.id === saved.businesses[0].id), saved.businesses[0]);
++  assert.equal(updated.persona, "owner");
++  assert.equal(updated.neighborhood, "Pilsen");
++  assert.equal(updated.deals, saved.deals);
++  assert.equal(updated.events, saved.events);
++  assert.equal(updated.requests, saved.requests);
++  assert.equal(mergeExpansionBusinesses(updated, seed), updated);
++});
++
++test("migration avoids duplicate pre-existing app listings", () => {
++  const seed = initialState();
++  const existing = seed.businesses.find((b) => b.neighborhood === "Hyde Park");
++  const local = { ...existing, id: "user-defined-id", claimedBy: "owner", source: "app" };
++  const saved = { ...seed, businesses: [...seed.businesses.filter((b) => b.id !== existing.id), local] };
++  assert.equal(mergeExpansionBusinesses(saved, seed), saved);
++});
++
++test("entity API accepts every neighborhood and rejects unsupported names", async (t) => {
++  const oldKey = process.env.TAVILY_API_KEY;
++  process.env.TAVILY_API_KEY = "test-key";
++  const queries = [];
++  t.mock.method(globalThis, "fetch", async (_url, { body }) => {
++    queries.push(JSON.parse(body).query);
++    return new Response(JSON.stringify({ answer: "Sample profile", results: [] }));
++  });
++  try {
++    for (const neighborhood of catalog.NEIGHBORHOODS) {
++      const url = new URL("http://localhost/api/entity");
++      url.search = new URLSearchParams({ name: "Example Cafe", neighborhood }).toString();
++      assert.equal((await entity(new Request(url))).status, 200, neighborhood);
++      assert.ok(queries.at(-1).includes(neighborhood + ", Chicago"));
++    }
++    assert.equal((await entity(new Request("http://localhost/api/entity?name=Example&neighborhood=Unknown"))).status, 400);
++    assert.equal(queries.length, 15);
++  } finally {
++    if (oldKey === undefined) delete process.env.TAVILY_API_KEY;
++    else process.env.TAVILY_API_KEY = oldKey;
++  }
++});

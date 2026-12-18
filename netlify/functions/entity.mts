@@ -2,7 +2,7 @@
 // GET /api/entity?name=Gaslight%20Coffee%20Roasters&neighborhood=Logan%20Square
 // Needs TAVILY_API_KEY in the Netlify site's environment variables.
 
-const NEIGHBORHOODS = ["Logan Square", "Wicker Park", "Pilsen"];
+import { isNeighborhood } from "../../src/neighborhoods.ts";
 const ADDRESS = /\b\d{2,5}\s+(?:[NSEW]\.?\s+)?[A-Z][A-Za-z0-9.' ]{1,40}?\s(?:Ave(?:nue)?|St(?:reet)?|Blvd|Boulevard|Rd|Road|Dr(?:ive)?|Pl(?:ace)?|Ct|Court|Pkwy|Parkway)\.?(?:,?\s*Chicago(?:,?\s*IL)?(?:,?\s*\d{5})?)?/;
 
 const json = (body: unknown, status = 200) =>
@@ -13,7 +13,7 @@ export default async (req: Request) => {
   const name = (url.searchParams.get("name") ?? "").trim().slice(0, 80);
   const neighborhood = url.searchParams.get("neighborhood") ?? "";
   if (name.length < 2) return json({ error: "Enter a business name first." }, 400);
-  if (!NEIGHBORHOODS.includes(neighborhood)) return json({ error: "Unknown neighborhood." }, 400);
+  if (!isNeighborhood(neighborhood)) return json({ error: "Unknown neighborhood." }, 400);
 
   const key = process.env.TAVILY_API_KEY;
   if (!key) return json({ error: "Web profiles are not set up yet: add TAVILY_API_KEY in Netlify." }, 503);

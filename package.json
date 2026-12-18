@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.cjs",
+    "test:neighborhoods": "node --test tests/neighborhoods.test.mjs",
     "import-research": "node scripts/import-research.mjs"
   },
   "dependencies": {

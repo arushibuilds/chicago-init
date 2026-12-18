@@ -1,4 +1,5 @@
 import research from "./research.json";
+import expansion from "./neighborhood-expansion.json";
 import { chicagoToUtc } from "../time";
 import { NEIGHBORHOODS, type Business, type ChiEvent, type Deal, type HappyHour, type Neighborhood, type Organizer, type State } from "../types";
 
@@ -23,6 +24,7 @@ type Research = {
 };
 
 const R = research as Research;
+const EXPANSION: Research["businesses"] = expansion.businesses;
 const DAY_INDEX: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
@@ -66,7 +68,7 @@ export function initialState(): State {
     return merged;
   };
 
-  for (const b of R.businesses) {
+  for (const b of [...R.businesses, ...EXPANSION]) {
     upsert(b.name, b.neighborhood, {
       address: b.address, category: b.category, description: b.description, website: b.website, hours: b.hours, sourceUrl: b.sourceUrl,
       amenities: { wifi: !!b.amenities?.wifi, outlets: !!b.amenities?.outlets, quiet: !!b.amenities?.quiet },

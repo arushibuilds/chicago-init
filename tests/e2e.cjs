@@ -12,7 +12,8 @@ async function step(name, fn) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+    ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
   await page.clock.install();
   const signInAs = async (id) => {
@@ -45,6 +46,22 @@ async function step(name, fn) {
     const pilsen = await page.getByTestId("event").count();
     assert.ok(pilsen > 0 && pilsen < all, `all=${all} pilsen=${pilsen}`);
     await page.getByLabel("Neighborhood").selectOption("All");
+  });
+
+  await step("All 15 neighborhoods are selectable and every new filter has a place", async () => {
+    await page.getByTestId("tile-spaces").click();
+    const neighborhood = page.getByLabel("Neighborhood", { exact: true });
+    assert.equal(await neighborhood.locator("option").count(), 16); // 15 plus All
+    for (const name of [
+      "Hyde Park", "Bronzeville", "Chinatown", "Little Village", "Andersonville", "Uptown",
+      "Rogers Park", "Albany Park", "West Loop", "Lincoln Park", "South Shore", "Austin",
+    ]) {
+      await neighborhood.selectOption(name);
+      const cards = page.getByTestId("space");
+      assert.ok(await cards.count() > 0, name);
+      for (const card of await cards.all()) assert.ok((await card.innerText()).includes(name), name);
+    }
+    await neighborhood.selectOption("All");
   });
 
   await step("Business owner claims a profile", async () => {
@@ -94,6 +111,7 @@ async function step(name, fn) {
     await page.getByLabel("Space name").fill(`E2E Loft ${tag}`);
     await page.getByLabel("Type of space").fill("Open loft");
     await page.getByLabel("Capacity").fill("80");
+    await page.locator('select[name="neighborhood"]').selectOption("Hyde Park");
     await page.getByRole("button", { name: "List my space" }).click();
     await page.getByTestId("my-spaces").getByText(`E2E Loft ${tag}`).waitFor();
   });
@@ -112,7 +130,7 @@ async function step(name, fn) {
   await step("Organizer hosts an event at that venue", async () => {
     await page.goto(`${BASE}/#host`);
     await page.getByLabel("Event title").fill(`E2E Maker Night ${tag}`);
-    await page.getByLabel("Where").selectOption({ label: `E2E Loft ${tag} · Logan Square` });
+    await page.getByLabel("Where").selectOption({ label: `E2E Loft ${tag} · Hyde Park` });
     const d = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
     await page.getByLabel("Date").fill(d);
     await page.getByLabel("Start time").fill("18:30");
@@ -128,7 +146,11 @@ async function step(name, fn) {
   await step("Resident sees the organizer's event", async () => {
     await signInAs("resident");
     await page.getByTestId("tile-events").click();
+    await page.getByLabel("Neighborhood", { exact: true }).selectOption("Hyde Park");
     await page.getByTestId("events-list").getByText(`E2E Maker Night ${tag}`).waitFor();
+    await page.getByLabel("Neighborhood", { exact: true }).selectOption("Pilsen");
+    assert.equal(await page.getByTestId("events-list").getByText(`E2E Maker Night ${tag}`).count(), 0);
+    await page.getByLabel("Neighborhood", { exact: true }).selectOption("All");
   });
 
   await step("System: an expired promotion is removed immediately", async () => {

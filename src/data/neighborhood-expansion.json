@@ -1,0 +1,113 @@
+{
+  "checkedOn": "2026-12-17",
+  "businesses": [
+    {
+      "neighborhood": "Hyde Park",
+      "name": "Seminary Co-op Bookstore",
+      "address": "5751 S Woodlawn Ave, Chicago, IL 60637",
+      "category": "bookstore",
+      "description": "Independent neighborhood bookstore offering a wide selection of books.",
+      "website": "https://www.semcoop.com/",
+      "sourceUrl": "https://www.discoverhydepark.com/retail-shopping/seminary-co-op-bookstores"
+    },
+    {
+      "neighborhood": "Bronzeville",
+      "name": "Sip & Savor - Bronzeville",
+      "address": "528 E 43rd St, Chicago, IL 60653",
+      "category": "cafe",
+      "description": "Neighborhood coffee shop serving espresso drinks, tea and sandwiches.",
+      "website": "https://www.sipandsavorchicago.com/location-bronzeville",
+      "sourceUrl": "https://www.sipandsavorchicago.com/location-bronzeville"
+    },
+    {
+      "neighborhood": "Chinatown",
+      "name": "Hello Jasmine - Chinatown",
+      "address": "2026 S Clark St, Unit C, Chicago, IL 60616",
+      "category": "tea cafe",
+      "description": "Taiwanese tea shop serving boba and food.",
+      "website": "https://www.hellojasmineus.com/locations/chinatown",
+      "sourceUrl": "https://www.hellojasmineus.com/locations/chinatown"
+    },
+    {
+      "neighborhood": "Little Village",
+      "name": "La Catedral Cafe & Restaurant",
+      "address": "2500 S Christiana Ave, Chicago, IL 60623",
+      "category": "cafe",
+      "description": "Mexican breakfast and brunch spot with a private events offering.",
+      "website": "https://www.lacatedralcafe.com/little-village",
+      "sourceUrl": "https://www.lacatedralcafe.com/little-village"
+    },
+    {
+      "neighborhood": "Andersonville",
+      "name": "Women & Children First",
+      "address": "5233 N Clark St, Chicago, IL 60640",
+      "category": "bookstore",
+      "description": "Independent bookstore hosting readings, book groups and community conversations.",
+      "website": "https://womenandchildrenfirst.com/",
+      "sourceUrl": "https://womenandchildrenfirst.com/about-us"
+    },
+    {
+      "neighborhood": "Uptown",
+      "name": "First Sip Cafe",
+      "address": "1057 W Argyle St, Chicago, IL 60640",
+      "category": "cafe",
+      "description": "Local cafe on Argyle Street.",
+      "website": "https://my-site-102727-105770.square.site/",
+      "sourceUrl": "https://my-site-102727-105770.square.site/"
+    },
+    {
+      "neighborhood": "Rogers Park",
+      "name": "The Common Cup",
+      "address": "1501 W Morse Ave, Chicago, IL 60626",
+      "category": "cafe",
+      "description": "Community-oriented coffee shop serving drinks and food.",
+      "website": "https://www.thecommoncupchi.com/",
+      "sourceUrl": "https://www.thecommoncupchi.com/"
+    },
+    {
+      "neighborhood": "Albany Park",
+      "name": "Khepri Kitchen + Coffee",
+      "address": "4650 N Kedzie Ave, Chicago, IL 60625",
+      "category": "cafe",
+      "description": "Neighborhood coffee and kitchen spot.",
+      "website": "https://kheprikitchen.com/contact",
+      "sourceUrl": "https://kheprikitchen.com/contact"
+    },
+    {
+      "neighborhood": "West Loop",
+      "name": "Sawada Coffee",
+      "address": "112 N Green St, Chicago, IL 60607",
+      "category": "cafe",
+      "description": "Coffee bar serving espresso, matcha drinks and pastries.",
+      "website": "https://www.sawadacoffee.com/chi/about",
+      "sourceUrl": "https://www.sawadacoffee.com/chi/about"
+    },
+    {
+      "neighborhood": "Lincoln Park",
+      "name": "Floriole Cafe & Bakery",
+      "address": "1220 W Webster Ave, Chicago, IL 60614",
+      "category": "cafe",
+      "description": "Local cafe and bakery offering breads, pastries and lunch dishes.",
+      "website": "https://www.floriole.com/",
+      "sourceUrl": "https://www.floriole.com/about"
+    },
+    {
+      "neighborhood": "South Shore",
+      "name": "The Brew",
+      "address": "7101 S Yates Blvd, Chicago, IL 60649",
+      "category": "cafe",
+      "description": "Neighborhood cafe focused on community gathering and creative exchange.",
+      "website": "https://www.itsthebrew.com/landing",
+      "sourceUrl": "https://www.itsthebrew.com/landing"
+    },
+    {
+      "neighborhood": "Austin",
+      "name": "Momentum Coffee - Austin",
+      "address": "5100 W Harrison St, Chicago, IL 60644",
+      "category": "cafe",
+      "description": "Coffee shop inside the BUILD Youth and Community Center, open to the public.",
+      "website": "https://momentumcoffee.org/page/faq",
+      "sourceUrl": "https://momentumcoffee.org/page/faq"
+    }
+  ]
+}
