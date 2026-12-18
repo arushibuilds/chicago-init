@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { initialState } from "./data/initial";
+import { mergeExpansionBusinesses } from "./data/merge-expansion";
 import { chicagoClock, toMinutes } from "./time";
 import type { Business, State } from "./types";
 
@@ -18,7 +19,7 @@ function load(): State {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const saved = JSON.parse(raw) as State;
-      if (saved.version === VERSION) return removeExpired(saved, new Date());
+      if (saved.version === VERSION) return removeExpired(mergeExpansionBusinesses(saved, initialState()), new Date());
     }
   } catch {
     // corrupted or unavailable storage: start fresh

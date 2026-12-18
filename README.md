@@ -33,7 +33,7 @@ Residents, business owners, third-space seekers, venue owners, event hosts and o
 
 ## Testing scenarios
 
-All six are covered by `tests/e2e.cjs` (15 checks, all passing).
+All six are covered by `tests/e2e.cjs`. The neighborhood catalog, seed coverage, browser-data migration and entity API are also covered by `npm run test:neighborhoods`.
 
 | Persona | Scenario |
 | --- | --- |
@@ -43,6 +43,14 @@ All six are covered by `tests/e2e.cjs` (15 checks, all passing).
 | Venue owner | Lists a space for rent and receives booking requests |
 | Organizer | Requests a venue and hosts an event |
 | System | An expired promotion is removed immediately |
+
+## Chi-init neighborhood expansion
+
+Chi-init supports 15 Chicago neighborhoods: Logan Square, Wicker Park, Pilsen, Hyde Park, Bronzeville, Chinatown, Little Village, Andersonville, Uptown, Rogers Park, Albany Park, West Loop, Lincoln Park, South Shore and Austin.
+
+The original Tavily data is preserved. The 12 added neighborhoods each have an initial source-linked business profile in `src/data/neighborhood-expansion.json` (researched December 17, 2026). This separate seed file survives future Tavily imports. Returning browser sessions receive missing expansion profiles without losing their saved claims or events. New profiles have no claimed seats, unverified amenities, dated events or active promotions invented for them.
+
+To extend the catalog, update `src/neighborhoods.ts`, add sourced listings and run `npm run test:neighborhoods` and the browser tests. Confirm current hours and offers with the business before adding time-sensitive data.
 
 ## Tavily
 

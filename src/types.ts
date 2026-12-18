@@ -1,7 +1,7 @@
 export type PersonaId = "resident" | "owner" | "seeker" | "venue" | "organizer";
 
-export type Neighborhood = "Logan Square" | "Wicker Park" | "Pilsen";
-export const NEIGHBORHOODS: Neighborhood[] = ["Logan Square", "Wicker Park", "Pilsen"];
+import type { Neighborhood } from "./neighborhoods";
+export { NEIGHBORHOODS, type Neighborhood } from "./neighborhoods";
 
 /** Where a record came from: Tavily web research, a Tavily entity profile, or someone using the app. */
 export type Source = "web" | "tavily-entity" | "app";
